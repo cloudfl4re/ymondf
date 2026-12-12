@@ -1,0 +1,40 @@
+name: Auto-merge contributor PRs
+
+# 维护者策略：cloudfl4re 提交的 PR 一律自动通过并合并。
+# 用 pull_request_target 而不是 pull_request：fork 来的 PR 也能拿到写权限的 token。
+# 这里不 checkout 任何 PR 代码，只调用 gh 审核/合并，避免在不可信代码上执行。
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.pull_request.user.login == 'cloudfl4re'
+      && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Approve PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr review "$PR" --repo "${{ github.repository }}" --approve \
+            --body "自动通过：cloudfl4re 提交的 PR（维护者策略）。"
+
+      - name: Squash-merge PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr merge "$PR" --repo "${{ github.repository }}" --squash --delete-branch \
+            || gh pr merge "$PR" --repo "${{ github.repository }}" --squash --auto --delete-branch
