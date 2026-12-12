@@ -14,6 +14,7 @@ $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $Tools = Join-Path $Root 'tools'
 $Tmp = Join-Path $Root '.tmp'
+New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
 
 function Write-Step([string]$Message) {
     Write-Host "==> $Message" -ForegroundColor Cyan

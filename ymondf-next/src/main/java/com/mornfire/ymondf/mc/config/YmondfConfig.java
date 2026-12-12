@@ -29,6 +29,18 @@ public final class YmondfConfig {
             .comment("模组自带音乐的基准音量（0–1）")
             .defineInRange("audio.musicVolume", 0.65D, 0.0D, 1.0D);
 
+    public static final ModConfigSpec.ConfigValue<String> MIRROR_MODE = BUILDER
+            .comment("第三幕世界镜像化程度：off / ambient（只变天色与夜色）/ partial（三处核对点换皮）/ full（含井底通道深处）")
+            .define("world.mirrorMode", "partial");
+
+    public static final ModConfigSpec.IntValue MIRROR_NIGHT_STRETCH = BUILDER
+            .comment("镜像态下夜晚延长倍数（1 = 原版，最大 4）")
+            .defineInRange("world.mirrorNightStretch", 2, 1, 4);
+
+    public static final ModConfigSpec.IntValue MIRROR_BLOCKS_PER_TICK = BUILDER
+            .comment("镜像化时每 tick 写入的方块上限（越小越平滑，越大越快）")
+            .defineInRange("world.mirrorBlocksPerTick", 2048, 256, 16384);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private YmondfConfig() {

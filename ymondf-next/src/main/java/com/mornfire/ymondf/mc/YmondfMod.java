@@ -7,6 +7,7 @@ import com.mornfire.ymondf.content.fragment.FragmentLibrary;
 import com.mornfire.ymondf.content.quest.QuestCatalog;
 import com.mornfire.ymondf.content.quest.QuestObjectives;
 import com.mornfire.ymondf.content.story.StoryChainCatalog;
+import com.mornfire.ymondf.content.world.MirrorRegionCatalog;
 import com.mornfire.ymondf.core.ModId;
 import com.mornfire.ymondf.core.ServiceRegistry;
 import com.mornfire.ymondf.core.TickScheduler;
@@ -33,12 +34,14 @@ public final class YmondfMod {
         StoryChainCatalog chains = StoryChainCatalog.load(source, "story_chain", report);
         QuestCatalog quests = QuestCatalog.load(source, "story_quest", report);
         FragmentLibrary fragments = FragmentCatalog.load(source, "fragment", report);
+        MirrorRegionCatalog mirror = MirrorRegionCatalog.load(source, report);
         SERVICES.register(DossierArchive.class, new DossierArchive(fragments));
 
         SERVICES.register(TickScheduler.class, new TickScheduler())
                 .register(StoryChainCatalog.class, chains)
                 .register(QuestCatalog.class, quests)
                 .register(FragmentLibrary.class, fragments)
+                .register(MirrorRegionCatalog.class, mirror)
                 .freeze();
 
         LOG.info("[ymondf] 内容载入：链 {} 条 / 节点 {} 个，任务 {} 条，残页 {} 篇，{}",
@@ -92,6 +95,8 @@ public final class YmondfMod {
                 scheduler.tick());
 
         modEventBus.addListener(com.mornfire.ymondf.mc.net.ModPayloads::register);
+
+        com.mornfire.ymondf.mc.world.MirrorService.init(scheduler, mirror);
     }
 
     public static ServiceRegistry services() {
