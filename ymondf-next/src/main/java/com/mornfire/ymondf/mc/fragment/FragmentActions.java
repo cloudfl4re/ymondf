@@ -59,7 +59,6 @@ public final class FragmentActions {
     private static final BlockPos WELL_FALLBACK = new BlockPos(420, 0, -380);
     private static final BlockPos STATION_C_FALLBACK = new BlockPos(-320, 0, 120);
 
-    @SubscribeEvent
     public static void onDossierOpened(ServerPlayer player) {
         StoryProgressFlags flags = StoryProgressFlags.of(player);
         long day = player.serverLevel().getDayTime() / 24000L;
