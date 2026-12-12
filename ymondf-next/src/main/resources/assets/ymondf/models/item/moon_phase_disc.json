@@ -1,0 +1,6 @@
+{
+  "parent": "builtin/entity",
+  "textures": {
+    "particle": "ymondf:item/moon_phase_disc"
+  }
+}
