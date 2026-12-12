@@ -31,6 +31,23 @@ public final class ModCreativeTab {
     private static void fill(CreativeModeTab.ItemDisplayParameters parameters,
                              CreativeModeTab.Output output) {
         output.accept(new ItemStack(ModItems.DOSSIER.get()));
+        for (DeferredItem<? extends net.minecraft.world.item.Item> item : List.of(
+                ModItems.KEY_PART_MOON,
+                ModItems.KEY_PART_GATEKEEPER,
+                ModItems.KEY_PART_HERALD,
+                ModItems.KEY_PART_NAMER,
+                ModItems.KEY_PART_WINDLESS,
+                ModItems.MOON_PHASE_DISC,
+                ModItems.MOON_SHARD,
+                ModItems.WIND_VANE,
+                ModItems.WINDLESS_BEAD,
+                ModItems.ABYSSAL_GREATSWORD,
+                ModItems.MOONPLATE_HELMET,
+                ModItems.MOONPLATE_CHESTPLATE,
+                ModItems.MOONPLATE_LEGGINGS,
+                ModItems.MOONPLATE_BOOTS)) {
+            output.accept(new ItemStack(item.get()));
+        }
         for (DeferredItem<BlockItem> item : ModBlocks.BUILDING_ITEMS) {
             output.accept(new ItemStack(item.get()));
         }

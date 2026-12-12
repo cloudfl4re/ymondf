@@ -41,6 +41,10 @@ public final class YmondfConfig {
             .comment("镜像化时每 tick 写入的方块上限（越小越平滑，越大越快）")
             .defineInRange("world.mirrorBlocksPerTick", 2048, 256, 16384);
 
+    public static final ModConfigSpec.ConfigValue<String> CREDENTIAL_URL = BUILDER
+            .comment("档案第 9 页显示的终端地址（网页 ARG 的落地页），留空则不显示")
+            .define("archive.credentialUrl", "https://mornfire.github.io/ymondf/k");
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private YmondfConfig() {

@@ -43,10 +43,6 @@ public final class ArchiveLedger {
         return List.copyOf(pages);
     }
 
-    public static boolean credentialFull(Progress progress) {
-        return progress.credentialOpen();
-    }
-
     private ArchiveLedger() {
     }
 }

@@ -1626,5 +1626,16 @@
   "ymondf.windless.p2.shear": "A line of wind lights the ground. Step off it sideways.",
   "ymondf.windless.p2.cyclone": "It pulls the air back in. When the ring flares, run.",
   "ymondf.windless.gust.warn": "The ground is breathing. A gust is coming up.",
-  "ymondf.windless.gust.erupt": "The gust bursts through the floor."
+  "ymondf.windless.gust.erupt": "The gust bursts through the floor.",
+  "item.ymondf.key_part_moon": "Key Part: Moon",
+  "item.ymondf.key_part_gatekeeper": "Key Part: Gatekeeper",
+  "item.ymondf.key_part_herald": "Key Part: Herald",
+  "item.ymondf.key_part_namer": "Key Part: Namer",
+  "item.ymondf.key_part_windless": "Key Part: Windless",
+  "ymondf.item.key_part.hint": "Handing it in records it on dossier page 9",
+  "ymondf.dossier.credential.parts": "Credential segments %s/%s",
+  "ymondf.dossier.credential.url": "Terminal address: %s",
+  "ymondf.key.granted": "Granted: %s",
+  "ymondf.key.granted.all": "Granted all five parts",
+  "ymondf.key.unknown": "Unknown part: %s"
 }

@@ -1,15 +1,18 @@
 package com.mornfire.ymondf.mc.archive;
 
 import com.mornfire.ymondf.content.archive.ArchivePages;
+import com.mornfire.ymondf.content.archive.CredentialSegments;
 import com.mornfire.ymondf.content.archive.DossierData;
 import com.mornfire.ymondf.content.fragment.FragmentArticle;
 import com.mornfire.ymondf.content.fragment.FragmentLibrary;
+import com.mornfire.ymondf.mc.config.YmondfConfig;
 import com.mornfire.ymondf.mc.net.DossierService;
 import com.mornfire.ymondf.mc.progress.StoryProgressFlags;
 import com.mornfire.ymondf.mc.registry.ModDataComponents;
 import com.mornfire.ymondf.mc.registry.ModItems;
 import com.mornfire.ymondf.sim.archive.ArchiveLedger;
 import com.mornfire.ymondf.sim.archive.ConfirmRule;
+import com.mornfire.ymondf.sim.archive.CredentialLedger;
 import com.mornfire.ymondf.sim.archive.PageLedger;
 import com.mornfire.ymondf.sim.progress.ProgressKeys;
 import java.util.ArrayList;
@@ -86,6 +89,14 @@ public final class DossierArchive implements DossierService {
         BlockPos reception = ReceptionSites.getOrNull(flags);
         boolean windlessCleared = flags.has(ArchiveLedger.FLAG_WINDLESS_DEFEATED);
 
+        boolean[] parts = CredentialParts.present(player);
+        boolean partsComplete = CredentialLedger.complete(parts);
+        if (partsComplete && !flags.has(ArchiveLedger.FLAG_CREDENTIAL_OPEN)) {
+            flags.set(ArchiveLedger.FLAG_CREDENTIAL_OPEN, true);
+        }
+        boolean credentialFull = partsComplete || flags.has(ArchiveLedger.FLAG_CREDENTIAL_OPEN);
+        String code = credentialFull ? CredentialSegments.fullCode() : CredentialLedger.code(parts);
+
         List<Component> pages = new ArrayList<>();
         for (ArchiveLedger.Page page : ArchiveLedger.pages(progress)) {
             pages.add(switch (page) {
@@ -93,7 +104,9 @@ public final class DossierArchive implements DossierService {
                 case OBSERVATION -> ArchivePages.observation();
                 case WINDLESS_RECORD -> ArchivePages.windlessRecord(windlessCleared);
                 case WINDLESS_LEAD -> ArchivePages.windlessLead(windlessCleared);
-                case CREDENTIAL -> ArchivePages.credential(ArchiveLedger.credentialFull(progress));
+                case CREDENTIAL -> ArchivePages.credential(credentialFull,
+                        CredentialLedger.found(parts), CredentialSegments.PARTS.size(), code,
+                        YmondfConfig.CREDENTIAL_URL.get());
             });
         }
         for (int number : collected(player)) {

@@ -1,10 +1,12 @@
 package com.mornfire.ymondf.mc.world;
 
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mornfire.gmld.storystate.WorldState;
 import com.mornfire.ymondf.content.world.MirrorRegion;
 import com.mornfire.ymondf.content.world.MirrorRegionCatalog;
 import com.mornfire.ymondf.core.ModId;
+import com.mornfire.ymondf.mc.archive.KeyCommands;
 import java.util.Map;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -32,7 +34,14 @@ public final class MirrorCommands {
                         .then(Commands.literal("on").executes(MirrorCommands::on))
                         .then(Commands.literal("off").executes(MirrorCommands::off))
                         .then(Commands.literal("apply").executes(MirrorCommands::apply))
-                        .then(Commands.literal("restore").executes(MirrorCommands::restore))));
+                        .then(Commands.literal("restore").executes(MirrorCommands::restore)))
+                .then(Commands.literal("key")
+                        .requires(source -> source.hasPermission(2))
+                        .then(Commands.literal("status").executes(KeyCommands::status))
+                        .then(Commands.literal("grant")
+                                .then(Commands.argument("part", StringArgumentType.word())
+                                        .suggests(KeyCommands::suggest)
+                                        .executes(KeyCommands::grant)))));
     }
 
     private static int status(CommandContext<CommandSourceStack> context) {

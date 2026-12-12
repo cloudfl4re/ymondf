@@ -1626,5 +1626,16 @@
   "ymondf.windless.p2.shear": "地上亮起一条风线。往旁边让。",
   "ymondf.windless.p2.cyclone": "它把风往回收。圈一亮就往外跑。",
   "ymondf.windless.gust.warn": "脚下在冒气。风要顶上来。",
-  "ymondf.windless.gust.erupt": "气柱冲上来了。"
+  "ymondf.windless.gust.erupt": "气柱冲上来了。",
+  "item.ymondf.key_part_moon": "部件·月相",
+  "item.ymondf.key_part_gatekeeper": "部件·守门者",
+  "item.ymondf.key_part_herald": "部件·报信者",
+  "item.ymondf.key_part_namer": "部件·命名者",
+  "item.ymondf.key_part_windless": "部件·无风",
+  "ymondf.item.key_part.hint": "交付后会记入档案袋第 9 页",
+  "ymondf.dossier.credential.parts": "凭据残段 %s/%s",
+  "ymondf.dossier.credential.url": "终端地址：%s",
+  "ymondf.key.granted": "已放入背包：%s",
+  "ymondf.key.granted.all": "已放入全部五段部件",
+  "ymondf.key.unknown": "未知部件：%s"
 }

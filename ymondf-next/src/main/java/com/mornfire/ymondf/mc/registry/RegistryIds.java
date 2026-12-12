@@ -10,6 +10,11 @@ public final class RegistryIds {
     public static final String ITEM_CHALK_WOOD = "chalk_wood";
     public static final String ITEM_DOSSIER = "dossier";
     public static final String ITEM_FRAGMENT = "fragment";
+    public static final String ITEM_KEY_PART_GATEKEEPER = "key_part_gatekeeper";
+    public static final String ITEM_KEY_PART_HERALD = "key_part_herald";
+    public static final String ITEM_KEY_PART_MOON = "key_part_moon";
+    public static final String ITEM_KEY_PART_NAMER = "key_part_namer";
+    public static final String ITEM_KEY_PART_WINDLESS = "key_part_windless";
     public static final String ITEM_MOON_PHASE_DISC = "moon_phase_disc";
     public static final String ITEM_MOON_SHARD = "moon_shard";
     public static final String ITEM_MOONPLATE_BOOTS = "moonplate_boots";
@@ -32,6 +37,11 @@ public final class RegistryIds {
             ITEM_CHALK_WOOD,
             ITEM_DOSSIER,
             ITEM_FRAGMENT,
+            ITEM_KEY_PART_GATEKEEPER,
+            ITEM_KEY_PART_HERALD,
+            ITEM_KEY_PART_MOON,
+            ITEM_KEY_PART_NAMER,
+            ITEM_KEY_PART_WINDLESS,
             ITEM_MOON_PHASE_DISC,
             ITEM_MOON_SHARD,
             ITEM_MOONPLATE_BOOTS,

@@ -7,14 +7,16 @@ import net.minecraft.network.chat.Style;
 
 public final class ArchivePages {
 
-    public static final String CREDENTIAL = "TW9vbldlZ3RGaW54";
     public static final String OBSERVATION_LINE = "ymondf.dossier.observation";
     public static final String CREDENTIAL_LINE = "ymondf.dossier.credential";
     public static final String CREDENTIAL_UNLOCKED_LINE = "ymondf.dossier.credential.full";
+    public static final String CREDENTIAL_PARTS_LINE = "ymondf.dossier.credential.parts";
+    public static final String CREDENTIAL_URL_LINE = "ymondf.dossier.credential.url";
 
     private static final String UNKNOWN_POINT = "—";
     private static final int TITLE_COLOR = 0x2E2A26;
     private static final int BODY_COLOR = 0x3A342C;
+    private static final int CODE_COLOR = 0xB0863A;
 
     public static Component transfer(BlockPos reception) {
         return Component.empty()
@@ -53,14 +55,29 @@ public final class ArchivePages {
         return line(cleared ? "ymondf.dossier.five.after" : "ymondf.dossier.five.before");
     }
 
-    public static Component credential(boolean full) {
-        if (full) {
-            return Component.translatable(CREDENTIAL_UNLOCKED_LINE, Component.literal(CREDENTIAL))
-                    .withStyle(Style.EMPTY.withColor(BODY_COLOR));
+    public static Component credential(boolean full, int found, int total, String code, String url) {
+        MutableComponent text = Component.empty();
+        if (!full) {
+            text.append(body(Component.translatable(CREDENTIAL_PARTS_LINE,
+                    Component.literal(Integer.toString(found)),
+                    Component.literal(Integer.toString(total)))));
+            text.append(nl()).append(nl());
         }
-        String head = CREDENTIAL.substring(0, Math.min(6, CREDENTIAL.length()));
-        return Component.translatable(CREDENTIAL_LINE, Component.literal(head + " ██████████"))
-                .withStyle(Style.EMPTY.withColor(BODY_COLOR));
+        text.append(body(Component.translatable(full ? CREDENTIAL_UNLOCKED_LINE : CREDENTIAL_LINE,
+                codeLine(code))));
+        if (full && url != null && !url.isBlank()) {
+            text.append(nl()).append(nl());
+            text.append(body(Component.translatable(CREDENTIAL_URL_LINE, Component.literal(url))));
+        }
+        return text;
+    }
+
+    private static Component body(Component component) {
+        return component.copy().withStyle(Style.EMPTY.withColor(BODY_COLOR));
+    }
+
+    private static Component codeLine(String code) {
+        return Component.literal(code).withStyle(Style.EMPTY.withColor(CODE_COLOR).withBold(true));
     }
 
     private static Component title(String key) {

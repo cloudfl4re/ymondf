@@ -1,8 +1,10 @@
 package com.mornfire.ymondf.mc.registry;
 
+import com.mornfire.ymondf.content.archive.CredentialSegments;
 import com.mornfire.ymondf.core.ModId;
 import com.mornfire.ymondf.mc.item.AbyssalGreatswordItem;
 import com.mornfire.ymondf.mc.item.DossierItem;
+import com.mornfire.ymondf.mc.item.KeyPartItem;
 import com.mornfire.ymondf.mc.item.MoonArmorItem;
 import com.mornfire.ymondf.mc.item.MoonPhaseDiscItem;
 import com.mornfire.ymondf.mc.item.MoonShardItem;
@@ -22,6 +24,16 @@ public final class ModItems {
             new Item.Properties().stacksTo(1).fireResistant());
     public static final DeferredItem<Item> FRAGMENT = register(RegistryIds.ITEM_FRAGMENT, PageItem::new,
             new Item.Properties().stacksTo(1));
+    public static final DeferredItem<KeyPartItem> KEY_PART_MOON = registerKeyPart(
+            RegistryIds.ITEM_KEY_PART_MOON, "moon");
+    public static final DeferredItem<KeyPartItem> KEY_PART_GATEKEEPER = registerKeyPart(
+            RegistryIds.ITEM_KEY_PART_GATEKEEPER, "gatekeeper");
+    public static final DeferredItem<KeyPartItem> KEY_PART_HERALD = registerKeyPart(
+            RegistryIds.ITEM_KEY_PART_HERALD, "herald");
+    public static final DeferredItem<KeyPartItem> KEY_PART_NAMER = registerKeyPart(
+            RegistryIds.ITEM_KEY_PART_NAMER, "namer");
+    public static final DeferredItem<KeyPartItem> KEY_PART_WINDLESS = registerKeyPart(
+            RegistryIds.ITEM_KEY_PART_WINDLESS, "windless");
     public static final DeferredItem<Item> MOON_PHASE_DISC = register(RegistryIds.ITEM_MOON_PHASE_DISC,
             MoonPhaseDiscItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> MOON_SHARD = register(RegistryIds.ITEM_MOON_SHARD,
@@ -46,6 +58,13 @@ public final class ModItems {
     private static DeferredItem<Item> register(String name, Function<Item.Properties, Item> factory,
                                                Item.Properties properties) {
         return ITEMS.registerItem(name, factory, properties);
+    }
+
+    private static DeferredItem<KeyPartItem> registerKeyPart(String name, String partId) {
+        CredentialSegments.Part part = CredentialSegments.byId(partId)
+                .orElseThrow(() -> new IllegalStateException("unknown credential segment: " + partId));
+        return ITEMS.registerItem(name, properties -> new KeyPartItem(part, properties),
+                new Item.Properties().stacksTo(1));
     }
 
     private static DeferredItem<MoonArmorItem> registerArmor(String name, ArmorItem.Type type) {
