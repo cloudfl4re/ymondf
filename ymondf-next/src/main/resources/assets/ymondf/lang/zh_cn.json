@@ -1637,5 +1637,6 @@
   "ymondf.dossier.credential.url": "终端地址：%s",
   "ymondf.key.granted": "已放入背包：%s",
   "ymondf.key.granted.all": "已放入全部五段部件",
-  "ymondf.key.unknown": "未知部件：%s"
+  "ymondf.key.unknown": "未知部件：%s",
+  "ymondf.fragment.action.page": "捡起一页残页。"
 }

@@ -2,6 +2,7 @@ package com.mornfire.ymondf.mc.item;
 
 import com.mornfire.ymondf.mc.YmondfMod;
 import com.mornfire.ymondf.mc.archive.DossierArchive;
+import com.mornfire.ymondf.mc.fragment.FragmentActions;
 import com.mornfire.ymondf.mc.net.DossierOpenPayload;
 import com.mornfire.ymondf.mc.net.DossierService;
 import com.mornfire.ymondf.mc.registry.RegistryIds;
@@ -37,6 +38,7 @@ public class DossierItem extends Item {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return InteractionResultHolder.success(stack);
         }
+        FragmentActions.onDossierOpened(serverPlayer);
         DossierService.View view = YmondfMod.services().get(DossierArchive.class).view(serverPlayer);
         PacketDistributor.sendToPlayer(serverPlayer,
                 new DossierOpenPayload(view.pages(), view.collected(), view.canConfirm()));

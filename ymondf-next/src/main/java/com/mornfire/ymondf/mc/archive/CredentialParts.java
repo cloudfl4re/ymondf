@@ -44,6 +44,20 @@ public final class CredentialParts {
         return present;
     }
 
+    public static int count() {
+        return COUNT;
+    }
+
+    public static int count(boolean[] present) {
+        int found = 0;
+        for (boolean value : present) {
+            if (value) {
+                found++;
+            }
+        }
+        return found;
+    }
+
     public static void grant(ServerPlayer player, int index) {
         ItemStack stack = new ItemStack(item(index));
         if (!player.getInventory().add(stack)) {

@@ -1637,5 +1637,6 @@
   "ymondf.dossier.credential.url": "Terminal address: %s",
   "ymondf.key.granted": "Granted: %s",
   "ymondf.key.granted.all": "Granted all five parts",
-  "ymondf.key.unknown": "Unknown part: %s"
+  "ymondf.key.unknown": "Unknown part: %s",
+  "ymondf.fragment.action.page": "You pick up a loose page."
 }

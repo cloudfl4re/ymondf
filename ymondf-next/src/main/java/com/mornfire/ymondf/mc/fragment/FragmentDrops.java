@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 
 @EventBusSubscriber(modid = ModId.MOD_ID)
 public final class FragmentDrops {
-    private static final float MOB_CHANCE = 0.10F;
+    private static final float MOB_CHANCE = 0.03F;
     private static final float BLOCK_CHANCE = 0.0005F;
     private static final float SLEEP_CHANCE = 0.05F;
     private static final float ELITE_CHANCE = 0.45F;
@@ -105,6 +105,23 @@ public final class FragmentDrops {
         stack.set(ModDataComponents.FRAGMENT_NUMBER.get(), article.number());
         stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(article.texture()));
         return stack;
+    }
+
+    /** Action drops: the first page of a series the player neither archived nor holds. */
+    public static Optional<FragmentArticle> nextOfSeries(ServerPlayer player, String series) {
+        FragmentLibrary library = YmondfMod.services().find(FragmentLibrary.class).orElse(null);
+        if (library == null) {
+            return Optional.empty();
+        }
+        PageLedger ledger = new PageLedger(StoryProgressFlags.of(player));
+        return library.series(series).stream()
+                .filter(article -> !ledger.archived(article.number()))
+                .filter(article -> !holds(player, article.number()))
+                .findFirst();
+    }
+
+    public static void give(ServerPlayer player, FragmentArticle article) {
+        player.getInventory().placeItemBackInInventory(fragmentStack(article));
     }
 
     static Optional<FragmentArticle> roll(ServerPlayer player, boolean key) {
