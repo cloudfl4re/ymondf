@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#191621">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; font-src 'self' file:; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>YMONDF-01 · 移交回执</title>
+  <link rel="icon" type="image/png" href="assets/ymondf/key_part_namer.png">
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="languages.js"></script>
+  <script defer src="receipt.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="index">
+        <svg viewBox="0 0 32 24" width="30" height="24" aria-hidden="true">
+          <path d="M2 21V3h10l3 3h14v15H2Zm0-12h27m-10 8h6"/>
+        </svg>
+        <span data-key="title">移交回执</span>
+      </div>
+      <label class="language">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+        </svg>
+        <select id="language" aria-label="语言">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文（台灣）</option>
+          <option value="zh-HK">繁體中文（香港）</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </label>
+    </header>
+    <article class="folder">
+      <aside class="cover">
+        <figure>
+          <img class="photo" src="assets/ymondf/well.png" alt="" width="164" height="191">
+          <figcaption><span data-key="photo">井口记录</span><span>Y / 01</span></figcaption>
+        </figure>
+        <div class="record">
+          <span data-key="origin">来源</span>
+          <span class="redaction" role="img" aria-label="已涂去"></span>
+          <span data-key="receiver">接收方</span>
+          <strong data-key="world">本世界</strong>
+        </div>
+      </aside>
+      <section class="sheet">
+        <div class="label">
+          <h1>YMONDF-01</h1>
+          <img id="seal" width="116" height="116" src="assets/ymondf/archive_stamp.png" alt="">
+        </div>
+        <noscript>此档案需要启用 JavaScript 才能在本机核对。Enable JavaScript to verify this record offline.</noscript>
+        <form id="check" autocomplete="off" novalidate hidden>
+          <h2 data-key="heading">核对传输凭据</h2>
+          <p id="help" data-key="help">按第九页的顺序抄入五段凭据，每段三个字符。也可直接粘贴整串。</p>
+          <div id="parts"></div>
+          <p id="message" role="alert" aria-atomic="true"></p>
+          <div class="actions">
+            <button class="primary" type="submit">
+              <span data-key="submit">核对并领取回执</span>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </button>
+            <button class="plain" type="reset" data-key="clear">清空</button>
+          </div>
+        </form>
+        <section id="receipt" hidden>
+          <h2 id="accepted" tabindex="-1" data-key="accepted">已建立通道</h2>
+          <output id="serial"></output>
+          <div class="continuation">
+            <h3 data-key="next">续件移交单</h3>
+            <dl>
+              <dt data-key="origin">来源</dt><dd data-key="world">本世界</dd>
+              <dt data-key="receiver">接收方</dt><dd data-key="pending">待回填</dd>
+              <dt data-key="contents">清单</dt><dd data-key="item">一件，原件</dd>
+            </dl>
+            <p data-key="record">原记录已更正。上一份移交单的接收方，现列为来源。</p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="print" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM17 12h2"/></svg>
+              <span data-key="print">打印回执</span>
+            </button>
+            <button class="plain" id="back" type="button" data-key="back">重新抄录</button>
+          </div>
+        </section>
+        <footer>
+          <span data-key="foot">仅在本机核对，不留存凭据。</span>
+          <span id="folio">09 / 10</span>
+        </footer>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
