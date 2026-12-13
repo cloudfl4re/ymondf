@@ -17,45 +17,91 @@
     "minecraft:dirt": "minecraft:coarse_dirt",
     "minecraft:gravel": "minecraft:basalt",
     "minecraft:sand": "minecraft:soul_sand",
-    "minecraft:fire": "minecraft:soul_fire"
+    "minecraft:fire": "minecraft:soul_fire",
+    "minecraft:lava": "minecraft:blue_ice"
   },
   "regions": [
     {
       "id": "station_a",
       "anchor": "station_a",
-      "offset": [-12, -6, -12],
-      "size": [25, 12, 25],
+      "offset": [
+        -12,
+        -6,
+        -12
+      ],
+      "size": [
+        25,
+        12,
+        25
+      ],
       "flip_x": true,
       "tier": "partial"
     },
     {
       "id": "station_b",
       "anchor": "station_b",
-      "offset": [-12, -6, -12],
-      "size": [25, 12, 25],
+      "offset": [
+        -12,
+        -6,
+        -12
+      ],
+      "size": [
+        25,
+        12,
+        25
+      ],
       "flip_x": true,
       "tier": "partial"
     },
     {
       "id": "station_c",
       "anchor": "station_c",
-      "offset": [-12, -6, -12],
-      "size": [25, 12, 25],
+      "offset": [
+        -12,
+        -6,
+        -12
+      ],
+      "size": [
+        25,
+        12,
+        25
+      ],
       "flip_x": true,
       "tier": "partial"
     },
     {
-      "id": "well_shaft",
+      "id": "well",
       "anchor": "well",
-      "offset": [-10, -16, -10],
-      "size": [20, 16, 20],
+      "offset": [
+        -7,
+        -11,
+        -7
+      ],
+      "size": [
+        15,
+        15,
+        15
+      ],
       "flip_x": false,
       "tier": "full",
-      "replace": {
-        "minecraft:chiseled_stone_bricks": "minecraft:chiseled_deepslate",
-        "minecraft:stone_brick_stairs": "minecraft:deepslate_brick_stairs",
-        "minecraft:stone_brick_slab": "minecraft:deepslate_brick_slab"
-      }
+      "replace": {}
+    },
+    {
+      "id": "passage",
+      "anchor": "well",
+      "offset": [
+        -12,
+        -15,
+        8
+      ],
+      "size": [
+        25,
+        10,
+        31
+      ],
+      "flip_x": true,
+      "tier": "full",
+      "replace": {}
     }
   ]
 }
