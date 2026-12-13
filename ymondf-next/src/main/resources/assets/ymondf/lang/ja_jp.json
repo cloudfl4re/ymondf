@@ -1677,5 +1677,8 @@
   "ymondf.dossier.milestone.title": "アーカイブ到達点",
   "ymondf.dossier.milestone.body": "%2$s 篇をアーカイブ、%1$s 篇の節目に到達。",
   "ymondf.prelude.reset.done": "プロローグ状態をリセットした。",
-  "ymondf.prelude.reset.fail": "リセット失敗：プレイヤーとして実行する必要がある。"
+  "ymondf.prelude.reset.fail": "リセット失敗：プレイヤーとして実行する必要がある。",
+  "entity.ymondf.elite_gatekeeper": "門番",
+  "entity.ymondf.elite_herald": "伝令",
+  "entity.ymondf.elite_namer": "名付け手"
 }

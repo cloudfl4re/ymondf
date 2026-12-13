@@ -78,9 +78,11 @@ public final class YmondfMod {
         }
 
         com.mornfire.ymondf.mc.entity.ModArenaEntities.ENTITIES.register(modEventBus);
+        com.mornfire.ymondf.mc.entity.ModEliteEntities.ENTITIES.register(modEventBus);
         com.mornfire.ymondf.mc.entity.ModWindlessEntities.ENTITIES.register(modEventBus);
         com.mornfire.ymondf.mc.entity.ModPreludeEntities.ENTITIES.register(modEventBus);
         modEventBus.addListener(com.mornfire.ymondf.mc.entity.ModArenaEntities::registerAttributes);
+        modEventBus.addListener(com.mornfire.ymondf.mc.entity.ModEliteEntities::registerAttributes);
         modEventBus.addListener(com.mornfire.ymondf.mc.entity.ModWindlessEntities::registerAttributes);
         modEventBus.addListener(com.mornfire.ymondf.mc.entity.ModPreludeEntities::registerAttributes);
         com.mornfire.ymondf.mc.recipe.ModRecipes.SERIALIZERS.register(modEventBus);

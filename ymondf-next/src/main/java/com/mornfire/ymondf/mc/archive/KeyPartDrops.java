@@ -1,7 +1,6 @@
 package com.mornfire.ymondf.mc.archive;
 
 import com.mornfire.ymondf.mc.entity.MoonEntity;
-import com.mornfire.ymondf.mc.entity.PhantomEchoEntity;
 import com.mornfire.ymondf.mc.entity.WindlessEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,12 +15,12 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
  * <p>本版先接通已经存在的三处来源：</p>
  * <ul>
  *     <li>月神（{@link MoonEntity}）→ 月相盘（{@code M7K}）</li>
- *     <li>报信者（{@link PhantomEchoEntity}，井与走廊的报信回声）→ 报信（{@code H9D}）</li>
  *     <li>无风（{@link WindlessEntity}）→ 无风（{@code W5S}）</li>
  * </ul>
  *
- * <p>守门者（{@code G4T}）与命名者（{@code N3R}）的实体在 A7 才落地，落地后在此登记即可。
- * 掉落采用「背包里还没有这一段才掉」的规则，避免重复刷取。</p>
+ * <p>守门者（{@code G4T}）、报信者（{@code H9D}）、命名者（{@code N3R}）三只精英由
+ * {@link com.mornfire.ymondf.mc.entity.EliteEntity#die} 自己结算掉落，不经过这里。
+ * 此处只保留两个 Boss 的部件，掉落采用「背包里还没有这一段才掉」的规则，避免重复刷取。</p>
  */
 @EventBusSubscriber(modid = "ymondf")
 public final class KeyPartDrops {
@@ -53,9 +52,6 @@ public final class KeyPartDrops {
     private static int partFor(net.minecraft.world.entity.Entity entity) {
         if (entity instanceof MoonEntity) {
             return 0;
-        }
-        if (entity instanceof PhantomEchoEntity) {
-            return 2;
         }
         if (entity instanceof WindlessEntity) {
             return 4;

@@ -3,6 +3,8 @@ package com.mornfire.ymondf.client;
 import com.mornfire.ymondf.core.ModId;
 import com.mornfire.ymondf.mc.combat.WindlessSkillFx;
 import com.mornfire.ymondf.mc.entity.ModArenaEntities;
+import com.mornfire.ymondf.mc.entity.ModEliteEntities;
+
 import com.mornfire.ymondf.mc.entity.ModPreludeEntities;
 import com.mornfire.ymondf.mc.entity.ModWindlessEntities;
 import com.mornfire.ymondf.mc.net.DossierViewer;
@@ -65,6 +67,9 @@ public final class ClientBootstrap {
         event.registerEntityRenderer(ModArenaEntities.HUSK.get(), MoonHuskGeoRenderer::new);
         event.registerEntityRenderer(ModArenaEntities.SHADE.get(), MoonShadeGeoRenderer::new);
         event.registerEntityRenderer(ModArenaEntities.ALLY.get(), MoonAllyGeoRenderer::new);
+        event.registerEntityRenderer(ModEliteEntities.GATEKEEPER.get(), EliteGeoRenderer::new);
+        event.registerEntityRenderer(ModEliteEntities.HERALD.get(), EliteGeoRenderer::new);
+        event.registerEntityRenderer(ModEliteEntities.NAMER.get(), EliteGeoRenderer::new);
         event.registerEntityRenderer(ModPreludeEntities.NPC.get(), NpcRenderer::new);
         event.registerEntityRenderer(ModPreludeEntities.PHANTOM_ECHO.get(),
                 PhantomEchoRenderer::new);

@@ -128,6 +128,9 @@ public final class RegistryIds {
     );
 
     public static final String ENTITY_AVATAR_FX = "avatar_fx";
+    public static final String ENTITY_ELITE_GATEKEEPER = "elite_gatekeeper";
+    public static final String ENTITY_ELITE_HERALD = "elite_herald";
+    public static final String ENTITY_ELITE_NAMER = "elite_namer";
     public static final String ENTITY_MOON = "moon";
     public static final String ENTITY_MOON_ALLY = "moon_ally";
     public static final String ENTITY_MOON_AVATAR = "moon_avatar";
@@ -145,6 +148,9 @@ public final class RegistryIds {
 
     public static final List<String> ENTITIES = List.of(
             ENTITY_AVATAR_FX,
+            ENTITY_ELITE_GATEKEEPER,
+            ENTITY_ELITE_HERALD,
+            ENTITY_ELITE_NAMER,
             ENTITY_MOON,
             ENTITY_MOON_ALLY,
             ENTITY_MOON_AVATAR,

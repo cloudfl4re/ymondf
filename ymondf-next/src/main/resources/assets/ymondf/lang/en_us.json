@@ -1677,5 +1677,8 @@
   "ymondf.dossier.milestone.title": "Archive milestone",
   "ymondf.dossier.milestone.body": "Archived %2$s fragments; reached the %1$s milestone.",
   "ymondf.prelude.reset.done": "Prologue state reset.",
-  "ymondf.prelude.reset.fail": "Reset failed: run as a player."
+  "ymondf.prelude.reset.fail": "Reset failed: run as a player.",
+  "entity.ymondf.elite_gatekeeper": "Gatekeeper",
+  "entity.ymondf.elite_herald": "Herald",
+  "entity.ymondf.elite_namer": "Namer"
 }

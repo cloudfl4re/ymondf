@@ -1677,5 +1677,8 @@
   "ymondf.dossier.milestone.title": "归档里程碑",
   "ymondf.dossier.milestone.body": "已归档 %2$s 篇，达到 %1$s 篇节点。",
   "ymondf.prelude.reset.done": "序章状态已重置。",
-  "ymondf.prelude.reset.fail": "重置失败：需要玩家执行。"
+  "ymondf.prelude.reset.fail": "重置失败：需要玩家执行。",
+  "entity.ymondf.elite_gatekeeper": "守门者",
+  "entity.ymondf.elite_herald": "报信者",
+  "entity.ymondf.elite_namer": "命名者"
 }

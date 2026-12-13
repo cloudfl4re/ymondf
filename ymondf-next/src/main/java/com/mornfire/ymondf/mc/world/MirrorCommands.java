@@ -45,7 +45,13 @@ public final class MirrorCommands {
                                         .executes(KeyCommands::grant))))
                 .then(Commands.literal("prelude")
                         .requires(source -> source.hasPermission(2))
-                        .then(Commands.literal("reset").executes(PreludeCommands::reset))));
+                        .then(Commands.literal("reset").executes(PreludeCommands::reset)))
+                .then(Commands.literal("elite")
+                        .requires(source -> source.hasPermission(2))
+                        .then(Commands.literal("spawn")
+                                .then(Commands.argument("variant", StringArgumentType.word())
+                                        .suggests(EliteCommands.SUGGEST)
+                                        .executes(EliteCommands::spawn)))));
     }
 
     private static int status(CommandContext<CommandSourceStack> context) {

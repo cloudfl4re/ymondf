@@ -1677,5 +1677,8 @@
   "ymondf.dossier.milestone.title": "아카이브 이정표",
   "ymondf.dossier.milestone.body": "%2$s편 보관, %1$s편 지점 도달.",
   "ymondf.prelude.reset.done": "프롤로그 상태 초기화됨.",
-  "ymondf.prelude.reset.fail": "재설정 실패: 플레이어로 실행해야 함."
+  "ymondf.prelude.reset.fail": "재설정 실패: 플레이어로 실행해야 함.",
+  "entity.ymondf.elite_gatekeeper": "문지기",
+  "entity.ymondf.elite_herald": "전령",
+  "entity.ymondf.elite_namer": "이름을 붙이는 자"
 }
