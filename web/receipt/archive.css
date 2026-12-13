@@ -215,6 +215,7 @@ input[aria-invalid=true] { border-color: var(--error); outline-color: var(--erro
 .plain:hover { text-decoration: underline; color: var(--stamp); }
 
 footer { margin-top: auto; padding-top: 1rem; border-top: 1px dashed #a6977f; color: var(--soft); font-size: .78rem; gap: 1rem; }
+#tape-link { display: inline-flex; align-items: center; align-self: flex-start; gap: .55rem; min-height: 44px; margin: -.9rem 0 .6rem; color: var(--stamp); text-underline-offset: .24em; font-size: .92rem; }
 #folio { font: .85rem var(--mono); white-space: nowrap; }
 #accepted { color: var(--stamp); outline: none; }
 #serial { font: bold clamp(1rem, 2vw, 1.4rem) var(--mono); letter-spacing: .06em; }
@@ -289,7 +290,7 @@ dd { font-weight: 600; }
 }
 @media print {
   body, main, .folder, .sheet { display: block; min-height: 0; margin: 0; box-shadow: none; background: white; padding: 0; width: auto; }
-  body::before, .sheet::before, header, .actions, .cover, .sheet footer { display: none; }
+  body::before, .sheet::before, header, .actions, .cover, .sheet footer, #tape-link { display: none; }
   #seal { top: 0; width: 22mm; }
   h1 { transform: none; box-shadow: none; }
   .sheet { break-inside: avoid; }

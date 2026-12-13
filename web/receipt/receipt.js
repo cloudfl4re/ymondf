@@ -27,6 +27,7 @@ function locale(tag) {
 
 function translate() {
   const copy = translations[language.value];
+  document.querySelector("#tape-link").href = "tapes.html#" + language.value;
   document.documentElement.lang = language.value;
   document.title = "YMONDF-01 · " + copy.title;
   language.setAttribute("aria-label", copy.language);
@@ -165,6 +166,8 @@ document.querySelector("#back").addEventListener("click", () => {
 });
 document.querySelector("#print").addEventListener("click", () => window.print());
 language.addEventListener("change", translate);
-language.value = navigator.languages.map(locale).find(tag => translations[tag]) || "zh-CN";
+language.value = Object.hasOwn(translations, location.hash.slice(1))
+  ? location.hash.slice(1)
+  : navigator.languages.map(locale).find(tag => translations[tag]) || "zh-CN";
 translate();
 form.hidden = false;

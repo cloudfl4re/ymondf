@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: data:; worker-src data:; style-src 'self' file:; img-src 'self' file:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>YMONDF · 卷一录音室</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="../receipt/tape-catalog.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><span class="index">YMONDF &nbsp; / &nbsp; 01</span><h1>井口的四十年</h1></div>
+      <span class="spec">48 kHz &nbsp; / &nbsp; 16 bit &nbsp; / &nbsp; Mono</span>
+    </header>
+    <article>
+      <aside>
+        <label for="role">选择声源</label>
+        <select id="role"></select>
+        <p id="brief"></p>
+        <section aria-label="本角色台词">
+          <div class="numbers"><span>台词</span><output id="summary"></output></div>
+          <nav id="lines" aria-label="按行号选句"></nav>
+        </section>
+      </aside>
+      <section class="take">
+        <div class="details"><span id="who"></span><span id="filename"></span></div>
+        <blockquote id="script"></blockquote>
+        <div class="cue"><span>表演提示</span><p id="cue"></p></div>
+        <div class="controls">
+          <button type="button" id="record">开始录音</button>
+          <meter min="0" max="1" value="0" low="0.04" optimum=".65" aria-label="麦克风峰值，上限 -3 dBFS" id="peak"></meter>
+          <output id="time">00:00</output>
+        </div>
+        <p id="status" role="status" aria-live="polite">点击开始录音时才会请求麦克风权限。请只念台词正文。</p>
+        <div id="playback" hidden>
+          <audio controls id="preview" controlslist="nodownload" aria-label="回听当前录音"></audio>
+          <a id="download" download>下载 WAV</a>
+        </div>
+      </section>
+    </article>
+    <footer>
+      <strong>离线录制</strong>
+      <p>离麦 15–20 cm，峰值不超过 -3 dBFS。录音仅留在本页，重录会替换本句。请在关闭或刷新前逐句下载。</p>
+    </footer>
+  </main>
+</body>
+</html>

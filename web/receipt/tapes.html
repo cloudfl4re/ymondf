@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#211d29">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; font-src 'self' file:; style-src 'self' file:; script-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>YMONDF-01 · 审听带</title>
+  <link rel="icon" type="image/png" href="assets/ymondf/key_part_namer.png">
+  <link rel="stylesheet" href="tapes.css">
+  <script defer src="tape-catalog.js"></script>
+  <script defer src="tape-languages.js"></script>
+  <script defer src="tapes.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a id="home" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg><span data-copy="home">移交回执</span></a>
+      <select id="language" aria-label="语言">
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文（台灣）</option>
+        <option value="zh-HK">繁體中文（香港）</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+    </header>
+    <article class="deck">
+      <section class="machine">
+        <div class="badge"><strong>YMONDF</strong><span>11 / 01</span></div>
+        <h1 data-copy="title">审听带</h1>
+        <div class="cassette" aria-hidden="true">
+          <div class="sticker">
+            <div class="writing"><b>A</b><span id="identifier">01-001</span><span>STEREO</span></div>
+            <div class="window"><i></i><span></span><i></i></div>
+            <div class="bars"></div>
+          </div>
+          <div class="housing"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="music">
+          <label for="track" data-copy="score">卷内配乐</label>
+          <select id="track"></select>
+          <div class="transport">
+            <button id="play" type="button" aria-label="播放配乐">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M7 4v16l13-8z"/></svg>
+            </button>
+            <input id="position" type="range" value="0" min="0" max="108" step=".1" aria-label="播放进度">
+            <time id="counter">0:00 / 1:48</time>
+          </div>
+          <audio id="music" preload="metadata" loop></audio>
+          <p id="audio-notice" data-copy="musicOnly" role="status"></p>
+        </div>
+      </section>
+      <section class="ledger">
+        <form id="search" novalidate autocomplete="off">
+          <label for="code" data-copy="lookup">磁带编号</label>
+          <div class="row">
+            <input id="code" type="text" value="01-001" maxlength="20" spellcheck="false" placeholder="01-001" enterkeyhint="search" aria-describedby="help problem" required>
+            <button type="submit" class="submit" data-copy="find">查阅</button>
+          </div>
+          <div id="help" data-copy="help"></div>
+          <div id="problem" role="alert"></div>
+        </form>
+        <section class="transcript" aria-live="polite" aria-atomic="true">
+          <h2 id="volume"></h2>
+          <div class="source"><span id="speaker"></span><span id="reference"></span></div>
+          <blockquote id="line"></blockquote>
+        </section>
+        <nav>
+          <button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-copy="prev">上一句</span></button>
+          <span id="count"></span>
+          <button type="button" id="next"><span data-copy="next">下一句</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </nav>
+      </section>
+    </article>
+    <footer><span>YMONDF-01</span><span data-copy="offline">离线查阅</span></footer>
+  </main>
+</body>
+</html>

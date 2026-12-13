@@ -1,5 +1,6 @@
 const translations = {
   "zh-CN": {
+    tapes: "按磁带编号查阅",
     language: "语言", title: "移交回执", photo: "井口记录", origin: "来源", redacted: "已涂去",
     receiver: "接收方", world: "本世界", heading: "核对传输凭据",
     help: "按档案第九页的顺序抄入五段凭据，每段三个字符。也可直接粘贴整串。",
@@ -12,6 +13,7 @@ const translations = {
     invalid: "第 {n} 段有误。仅用字母和数字，排除 0、O、1、I、L。", format: "请粘贴五段各三个字符的凭据，或分段填写。"
   },
   "zh-TW": {
+    tapes: "依錄音帶編號查閱",
     language: "語言", title: "移交回執", photo: "井口紀錄", origin: "來源", redacted: "已塗去",
     receiver: "接收方", world: "本世界", heading: "核對傳輸憑證",
     help: "依檔案第九頁的順序填入五段憑據，每段三個字元。也可直接貼上整串。",
@@ -24,6 +26,7 @@ const translations = {
     invalid: "第 {n} 段有誤。請使用英數字，排除 0、O、1、I、L。", format: "請貼上五段各三個字元的憑據，或分段填寫。"
   },
   "zh-HK": {
+    tapes: "按錄音帶編號查閱",
     language: "語言", title: "移交回條", photo: "井口記錄", origin: "來源", redacted: "已塗去",
     receiver: "接收方", world: "本世界", heading: "核對傳輸憑據",
     help: "按檔案第九頁的次序填入五段憑據，每段三個字元。亦可直接貼上整串。",
@@ -36,6 +39,7 @@ const translations = {
     invalid: "第 {n} 段有誤。請輸入英文字母和數字，排除 0、O、1、I、L。", format: "請貼上五段各三個字元的憑據，或分段填寫。"
   },
   en: {
+    tapes: "Look up a tape by number",
     language: "Language", title: "Transfer receipt", photo: "Wellhead", origin: "Source", redacted: "Redacted",
     receiver: "Recipient", world: "This world", heading: "Verify the transfer",
     help: "Copy the five groups from page 9 in order, three characters each. You can also paste the entire code.",
@@ -48,6 +52,7 @@ const translations = {
     invalid: "Use only letters and digits in group {n}, excluding 0, O, 1, I and L.", format: "Paste five groups of three characters or fill in one group at a time."
   },
   ja: {
+    tapes: "テープ番号で検索",
     language: "言語", title: "引き渡し受領書", photo: "井戸の記録", origin: "送付元", redacted: "抹消済み",
     receiver: "受取先", world: "この世界", heading: "転送符号の照合",
     help: "資料の9ページ目から、3文字ずつ5組を順に転記してください。まとめて貼り付けることもできます。",
@@ -60,6 +65,7 @@ const translations = {
     invalid: "{n}組目には 0、O、1、I、L 以外の英数字を使ってください。", format: "3文字ずつ5組を貼り付けるか、1組ずつ入力してください。"
   },
   ko: {
+    tapes: "테이프 번호로 조회",
     language: "언어", title: "인계 확인서", photo: "우물 입구 기록", origin: "출처", redacted: "말소됨",
     receiver: "수령처", world: "이 세계", heading: "전송 코드 대조",
     help: "기록 9쪽의 다섯 묶음을 순서대로 세 글자씩 입력하세요. 전체를 한 번에 붙여넣어도 됩니다.",

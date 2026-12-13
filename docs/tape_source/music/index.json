@@ -1,0 +1,211 @@
+{
+  "codec": "vorbis",
+  "sampleRate": 44100,
+  "channels": 2,
+  "volumes": [
+    {
+      "volume": 1,
+      "title": "井口的四十年",
+      "file": "vol_01.ogg",
+      "meter": "6/8",
+      "bpm": 60,
+      "bars": 36,
+      "loopStart": 0,
+      "loopEnd": 4762800,
+      "translations": {
+        "zh-TW": "井口的四十年",
+        "zh-HK": "井口的四十年",
+        "en": "Forty Years at the Well",
+        "ja": "井戸端の四十年",
+        "ko": "우물가의 사십 년"
+      }
+    },
+    {
+      "volume": 2,
+      "title": "第一份移交",
+      "file": "vol_02.ogg",
+      "meter": "4/4",
+      "bpm": 72,
+      "bars": 32,
+      "loopStart": 0,
+      "loopEnd": 4704000,
+      "translations": {
+        "zh-TW": "第一份移交",
+        "zh-HK": "第一份移交",
+        "en": "The First Transfer",
+        "ja": "最初の引き継ぎ",
+        "ko": "첫 인계"
+      }
+    },
+    {
+      "volume": 3,
+      "title": "无风的季节",
+      "file": "vol_03.ogg",
+      "meter": "5/4",
+      "bpm": 90,
+      "bars": 32,
+      "loopStart": 0,
+      "loopEnd": 4704000,
+      "translations": {
+        "zh-TW": "無風的季節",
+        "zh-HK": "無風的季節",
+        "en": "The Season of Windless",
+        "ja": "無風の季節",
+        "ko": "무풍의 계절"
+      }
+    },
+    {
+      "volume": 4,
+      "title": "壳的草稿",
+      "file": "vol_04.ogg",
+      "meter": "7/8",
+      "bpm": 70,
+      "bars": 32,
+      "loopStart": 0,
+      "loopEnd": 4233600,
+      "translations": {
+        "zh-TW": "殼的草稿",
+        "zh-HK": "殼的草稿",
+        "en": "A Draft of the Shell",
+        "ja": "殻の草稿",
+        "ko": "껍질의 초안"
+      }
+    },
+    {
+      "volume": 5,
+      "title": "走廊人的自述",
+      "file": "vol_05.ogg",
+      "meter": "3/4",
+      "bpm": 60,
+      "bars": 36,
+      "loopStart": 0,
+      "loopEnd": 4762800,
+      "translations": {
+        "zh-TW": "走廊人的自述",
+        "zh-HK": "走廊人的自述",
+        "en": "The Corridor Man’s Account",
+        "ja": "回廊の者の独白",
+        "ko": "복도 사람의 독백"
+      }
+    },
+    {
+      "volume": 6,
+      "title": "第七次核对",
+      "file": "vol_06.ogg",
+      "meter": "7/4",
+      "bpm": 98,
+      "bars": 24,
+      "loopStart": 0,
+      "loopEnd": 4536000,
+      "translations": {
+        "zh-TW": "第七次核對",
+        "zh-HK": "第七次核對",
+        "en": "The Seventh Verification",
+        "ja": "七度目の照合",
+        "ko": "일곱 번째 확인"
+      }
+    },
+    {
+      "volume": 7,
+      "title": "空白的页码",
+      "file": "vol_07.ogg",
+      "meter": "4/4",
+      "bpm": 80,
+      "bars": 32,
+      "loopStart": 0,
+      "loopEnd": 4233600,
+      "translations": {
+        "zh-TW": "空白的頁碼",
+        "zh-HK": "空白的頁碼",
+        "en": "Blank Page Numbers",
+        "ja": "空白の頁番号",
+        "ko": "빈 쪽 번호"
+      }
+    },
+    {
+      "volume": 8,
+      "title": "原件的呼吸",
+      "file": "vol_08.ogg",
+      "meter": "4/4",
+      "bpm": 70,
+      "bars": 32,
+      "loopStart": 0,
+      "loopEnd": 4838400,
+      "translations": {
+        "zh-TW": "原件的呼吸",
+        "zh-HK": "正本的呼吸",
+        "en": "The Breath of the Original",
+        "ja": "原本の呼吸",
+        "ko": "원본의 숨결"
+      }
+    },
+    {
+      "volume": 9,
+      "title": "另一个接收方",
+      "file": "vol_09.ogg",
+      "meter": "5/4",
+      "bpm": 96,
+      "bars": 32,
+      "loopStart": 0,
+      "loopEnd": 4410000,
+      "translations": {
+        "zh-TW": "另一個接收方",
+        "zh-HK": "另一個接收方",
+        "en": "Another Recipient",
+        "ja": "もう一人の受取人",
+        "ko": "또 다른 수령인"
+      }
+    },
+    {
+      "volume": 10,
+      "title": "井中月",
+      "file": "vol_10.ogg",
+      "meter": "6/8",
+      "bpm": 63,
+      "bars": 36,
+      "loopStart": 0,
+      "loopEnd": 4536000,
+      "translations": {
+        "zh-TW": "井中月",
+        "zh-HK": "井中月",
+        "en": "The Moon in the Well",
+        "ja": "井戸の中の月",
+        "ko": "우물 속의 달"
+      }
+    },
+    {
+      "volume": 11,
+      "title": "汇合前夜",
+      "file": "vol_11.ogg",
+      "meter": "4/4",
+      "bpm": 96,
+      "bars": 40,
+      "loopStart": 0,
+      "loopEnd": 4410000,
+      "translations": {
+        "zh-TW": "匯合前夜",
+        "zh-HK": "匯合前夜",
+        "en": "Eve of the Convergence",
+        "ja": "合流前夜",
+        "ko": "합류 전야"
+      }
+    },
+    {
+      "volume": 12,
+      "title": "原件",
+      "file": "vol_12.ogg",
+      "meter": "4/4",
+      "bpm": 60,
+      "bars": 28,
+      "loopStart": 0,
+      "loopEnd": 4939200,
+      "translations": {
+        "zh-TW": "原件",
+        "zh-HK": "正本",
+        "en": "The Original",
+        "ja": "原本",
+        "ko": "원본"
+      }
+    }
+  ]
+}

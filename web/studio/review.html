@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>YMONDF · 卷一审听</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="review.css">
+  <script defer src="../receipt/tape-catalog.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><span class="index">YMONDF &nbsp; / &nbsp; 01</span><h1>卷一录音审听</h1></div>
+      <a href="index.html">前往录音室</a>
+    </header>
+    <article>
+      <aside>
+        <label for="files">选择本批全部录音</label>
+        <input type="file" id="files" multiple accept=".wav">
+        <p id="guide">请选择 48 kHz 单声道、16 或 24 位 PCM WAV。重新选取前请先导出审听单。</p>
+        <div class="numbers"><span>核对进度</span><output id="summary"></output></div>
+        <nav id="lines" aria-label="按行号审听"></nav>
+      </aside>
+      <section class="take">
+        <div class="details"><span id="who"></span><span id="filename"></span></div>
+        <blockquote id="script"></blockquote>
+        <p id="status" role="status"></p>
+        <audio controls id="preview" controlslist="nodownload" aria-label="播放本句" hidden></audio>
+        <fieldset id="decision" disabled>
+          <legend>对照原文听完整句，再标记结果</legend>
+          <div class="votes">
+            <label><input type="radio" name="result" value="待审听" checked> 待审听</label>
+            <label><input type="radio" name="result" value="通过" id="accept" disabled> 通过</label>
+            <label><input type="radio" name="result" value="复录"> 复录</label>
+          </div>
+          <label for="note">审听备注</label>
+          <textarea id="note" rows="2" placeholder="记下错读位置、截断或杂音"></textarea>
+        </fieldset>
+        <div class="report">
+          <p id="issues" aria-live="polite"></p>
+          <button type="button" id="save">导出审听单</button>
+        </div>
+      </section>
+    </article>
+    <footer><strong>本机审听</strong><p>只读取你选中的录音。页面不上传文件，不自动判定台词对错，刷新或关闭前请先导出审听单。</p></footer>
+  </main>
+</body>
+</html>
