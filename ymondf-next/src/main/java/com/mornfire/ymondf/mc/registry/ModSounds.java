@@ -891,6 +891,8 @@ public final class ModSounds {
         },
     };
 
+    private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> BY_ID = new LinkedHashMap<>();
+
     static {
         for (String[] group : ID_GROUPS) {
             String prefix = group[0];
@@ -899,8 +901,6 @@ public final class ModSounds {
             }
         }
     }
-
-    private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> BY_ID = new LinkedHashMap<>();
 
     private static void register(String prefix, String name) {
         String id = prefix.isEmpty() ? name : prefix + "/" + name;

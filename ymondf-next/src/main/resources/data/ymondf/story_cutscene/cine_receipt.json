@@ -24,7 +24,9 @@
   {
    "time": 24,
    "sound": {
-    "sound": "ymondf:receipt.print",
+    "sound": {
+     "sound_id": "ymondf:receipt.print"
+    },
     "volume": 0.7,
     "pitch": 1.0
    },
