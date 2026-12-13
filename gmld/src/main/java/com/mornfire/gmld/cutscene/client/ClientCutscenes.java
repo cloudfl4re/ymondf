@@ -24,6 +24,7 @@ public final class ClientCutscenes {
     private static final List<ActiveText> TEXTS = new ArrayList<>();
 
     private static CutsceneDefinition definition;
+    private static Vec3 cameraOrigin = Vec3.ZERO;
     private static int tick;
     private static float fadeFrom;
     private static float fadeTo;
@@ -57,6 +58,9 @@ public final class ClientCutscenes {
     public static void start(CutsceneDefinition cutscene, int startTick) {
         definition = cutscene;
         tick = Math.max(0, startTick);
+        cameraOrigin = cutscene.relativeCamera() && Minecraft.getInstance().player != null
+                ? Minecraft.getInstance().player.position()
+                : Vec3.ZERO;
         TEXTS.clear();
         fadeFrom = 0.0F;
         fadeTo = 0.0F;
@@ -190,7 +194,7 @@ public final class ClientCutscenes {
         float fromPitch = from.resolvedPitch();
         float toPitch = to.resolvedPitch();
         return new CameraSample(
-                from.position().lerp(to.position(), eased),
+                cameraOrigin.add(from.position().lerp(to.position(), eased)),
                 Mth.rotLerp(eased, fromYaw, toYaw),
                 Mth.lerp(eased, fromPitch, toPitch),
                 Mth.lerp(eased, from.roll(), to.roll()),
@@ -198,7 +202,7 @@ public final class ClientCutscenes {
     }
 
     private static CameraSample exact(CameraKeyframe frame) {
-        return new CameraSample(frame.position(), frame.resolvedYaw(), frame.resolvedPitch(),
+        return new CameraSample(cameraOrigin.add(frame.position()), frame.resolvedYaw(), frame.resolvedPitch(),
                 frame.roll(), frame.fov());
     }
 

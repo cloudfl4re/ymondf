@@ -8,6 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 logoFile="logo.png"
+displayURL="https://github.com/mornfire/ymondf"
 issueTrackerURL="https://github.com/mornfire/ymondf/issues"
 description='''
 Ymondf is a narrative adventure mod for Minecraft 1.21.1. The player explores a canyon valley

@@ -19,6 +19,7 @@ public record CutsceneDefinition(
         Optional<ResourceLocation> videoId,
         Optional<ResourceLocation> audio,
         List<CameraKeyframe> camera,
+        String cameraAnchor,
         List<CutsceneEvent> events,
         Optional<Credits> credits) {
 
@@ -35,11 +36,17 @@ public record CutsceneDefinition(
             ResourceLocation.CODEC.optionalFieldOf("audio").forGetter(CutsceneDefinition::audio),
             CameraKeyframe.CODEC.listOf().optionalFieldOf("camera", List.of())
                     .forGetter(CutsceneDefinition::camera),
+            Codec.STRING.optionalFieldOf("camera_anchor", "world")
+                    .forGetter(CutsceneDefinition::cameraAnchor),
             CutsceneEvent.CODEC.listOf().optionalFieldOf("events", List.of())
                     .forGetter(CutsceneDefinition::events),
             Credits.CODEC.optionalFieldOf("credits").forGetter(CutsceneDefinition::credits))
             .apply(instance, CutsceneDefinition::new))
             .validate(CutsceneDefinition::validate);
+
+    public boolean relativeCamera() {
+        return "player".equalsIgnoreCase(cameraAnchor);
+    }
 
     public boolean isVideo() {
         return videoId.isPresent();
