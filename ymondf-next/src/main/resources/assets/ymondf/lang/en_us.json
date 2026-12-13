@@ -1668,5 +1668,14 @@
   "ymondf.key.granted": "Granted: %s",
   "ymondf.key.granted.all": "Granted all five parts",
   "ymondf.key.unknown": "Unknown part: %s",
-  "ymondf.fragment.action.page": "You pick up a loose page."
+  "ymondf.fragment.action.page": "You pick up a loose page.",
+  "ymondf.dossier.observation.title": "Observation record",
+  "ymondf.dossier.observation.observer": "Observer: %s",
+  "ymondf.dossier.observation.day": "Day %s",
+  "ymondf.dossier.observation.position": "Position: %s",
+  "ymondf.dossier.observation.difficulty": "Difficulty: %s",
+  "ymondf.dossier.milestone.title": "Archive milestone",
+  "ymondf.dossier.milestone.body": "Archived %2$s fragments; reached the %1$s milestone.",
+  "ymondf.prelude.reset.done": "Prologue state reset.",
+  "ymondf.prelude.reset.fail": "Reset failed: run as a player."
 }

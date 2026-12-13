@@ -39,6 +39,9 @@ public class DossierItem extends Item {
             return InteractionResultHolder.success(stack);
         }
         FragmentActions.onDossierOpened(serverPlayer);
+        serverPlayer.playNotifySound(
+                com.mornfire.ymondf.mc.registry.ModSounds.event("dossier.open"),
+                net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
         DossierService.View view = YmondfMod.services().get(DossierArchive.class).view(serverPlayer);
         PacketDistributor.sendToPlayer(serverPlayer,
                 new DossierOpenPayload(view.pages(), view.collected(), view.canConfirm()));

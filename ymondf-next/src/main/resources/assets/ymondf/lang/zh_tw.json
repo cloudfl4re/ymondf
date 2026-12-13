@@ -1668,5 +1668,14 @@
   "ymondf.key.granted": "已放入背包：%s",
   "ymondf.key.granted.all": "已放入全部五個零件",
   "ymondf.key.unknown": "未知的零件：%s",
-  "ymondf.fragment.action.page": "撿起一張殘頁。"
+  "ymondf.fragment.action.page": "撿起一張殘頁。",
+  "ymondf.dossier.observation.title": "觀測紀錄",
+  "ymondf.dossier.observation.observer": "觀測者：%s",
+  "ymondf.dossier.observation.day": "第 %s 日",
+  "ymondf.dossier.observation.position": "座標：%s",
+  "ymondf.dossier.observation.difficulty": "難度：%s",
+  "ymondf.dossier.milestone.title": "歸檔里程碑",
+  "ymondf.dossier.milestone.body": "已歸檔 %2$s 篇，達到 %1$s 篇節點。",
+  "ymondf.prelude.reset.done": "序章狀態已重設。",
+  "ymondf.prelude.reset.fail": "重設失敗：需要玩家執行。"
 }

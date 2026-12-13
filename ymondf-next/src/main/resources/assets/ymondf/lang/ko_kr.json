@@ -1668,5 +1668,14 @@
   "ymondf.key.granted": "받은 부품: %s",
   "ymondf.key.granted.all": "부품 다섯 개를 모두 받았습니다.",
   "ymondf.key.unknown": "알 수 없는 부품: %s",
-  "ymondf.fragment.action.page": "낱장 한 장을 주웠습니다."
+  "ymondf.fragment.action.page": "낱장 한 장을 주웠습니다.",
+  "ymondf.dossier.observation.title": "관측 기록",
+  "ymondf.dossier.observation.observer": "관측자: %s",
+  "ymondf.dossier.observation.day": "%s일차",
+  "ymondf.dossier.observation.position": "좌표: %s",
+  "ymondf.dossier.observation.difficulty": "난이도: %s",
+  "ymondf.dossier.milestone.title": "아카이브 이정표",
+  "ymondf.dossier.milestone.body": "%2$s편 보관, %1$s편 지점 도달.",
+  "ymondf.prelude.reset.done": "프롤로그 상태 초기화됨.",
+  "ymondf.prelude.reset.fail": "재설정 실패: 플레이어로 실행해야 함."
 }

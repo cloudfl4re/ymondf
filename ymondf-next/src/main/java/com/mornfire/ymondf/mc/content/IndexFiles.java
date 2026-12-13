@@ -10,7 +10,8 @@ final class IndexFiles {
             "story_quest", List.of("moon_to_windless"),
             "fragment", List.of("fragments"),
             "story_dialogue", List.of("_index"),
-            "story_cutscene", List.of("_index"));
+            "story_cutscene", List.of("_index"),
+            "world", List.of("mirror_regions"));
 
     static List<String> names(String directory) {
         return KNOWN.getOrDefault(directory, List.of());

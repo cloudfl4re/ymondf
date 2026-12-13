@@ -139,6 +139,10 @@ public final class Dialogues {
             advance(player, session.dialogue(), definition.get(), node.next().get(), 0);
             return true;
         }
+        if (available.isEmpty() && node.terminal()) {
+            stop(player);
+            return true;
+        }
         return false;
     }
 
@@ -213,7 +217,8 @@ public final class Dialogues {
     }
 
     private static boolean canPresent(Player player, DialogueNode node) {
-        return !availableOptions(player, node).isEmpty() || node.waitsForClick() || node.expectsInput();
+        return !availableOptions(player, node).isEmpty() || node.waitsForClick() || node.expectsInput()
+                || node.terminal();
     }
 
     private static void advance(ServerPlayer player, ResourceLocation dialogue, DialogueDefinition definition,

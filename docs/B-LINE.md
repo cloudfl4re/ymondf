@@ -1,4 +1,4 @@
-# B 线交付与实机记录
+﻿# B 线交付与实机记录
 
 [项目分工](../README.md) · [结构放置与镜头坐标](B-SITES.md) · [离线回执](../web/README.md) · [A 线汇总 Issue #2](https://github.com/mornfire/ymondf/issues/2)
 
@@ -47,7 +47,7 @@
 
 [十份原生模板](../ymondf-next/src/main/resources/data/ymondf/structure/) 使用 1.21.1 的单数目录。三站同构，井内径 3 × 3、净深 10，单层水，井底向南接深厅。正向与镜像各五份。详见[最小角、锚点、十条放置命令、八个镜头和现场画面](B-SITES.md)。
 
-当前的 `StationBuilder` 和 `WellBuilder` 仍分别生成木屋与带顶的旧井。手动放置不会写入剧情锚点。A8 在此次实机中可切换世界标记，区域目录为空。详见下方第 33 项。
+当前的 `StationBuilder` 和 `WellBuilder` 仍分别生成木屋与带顶的旧井。注意：模板井（`well.nbt`）净深 10，`WellBuilder` 程序化井仍是 `DEPTH = 7`，二者不可混用同一存档识别；若无程序化井启用场景，`WellBuilder` 仅作兜底。手动放置不会写入剧情锚点。A8 在此次实机中可切换世界标记，区域目录为空。详见下方第 33 项。
 
 ## B4 音频
 

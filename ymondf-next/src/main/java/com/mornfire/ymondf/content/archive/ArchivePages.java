@@ -43,8 +43,29 @@ public final class ArchivePages {
                 .append(line("ymondf.dossier.transfer.footer"));
     }
 
-    public static Component observation() {
-        return line(OBSERVATION_LINE);
+    public static Component observation(String observer, long day, BlockPos pos, String difficulty) {
+        return Component.empty()
+                .append(title("ymondf.dossier.observation.title"))
+                .append(nl())
+                .append(nl())
+                .append(field("ymondf.dossier.observation.observer", Component.literal(observer)))
+                .append(field("ymondf.dossier.observation.day", Component.literal(Long.toString(day))))
+                .append(field("ymondf.dossier.observation.position",
+                        Component.literal(pos == null ? UNKNOWN_POINT : formatPos(pos))))
+                .append(field("ymondf.dossier.observation.difficulty", Component.literal(difficulty)))
+                .append(nl())
+                .append(line(OBSERVATION_LINE));
+    }
+
+    public static Component milestone(int archived) {
+        int threshold = archived >= 54 ? 54 : archived >= 36 ? 36 : 18;
+        return Component.empty()
+                .append(title("ymondf.dossier.milestone.title"))
+                .append(nl())
+                .append(nl())
+                .append(body(Component.translatable("ymondf.dossier.milestone.body",
+                        Component.literal(Integer.toString(threshold)),
+                        Component.literal(Integer.toString(archived)))));
     }
 
     public static Component windlessLead(boolean reached) {

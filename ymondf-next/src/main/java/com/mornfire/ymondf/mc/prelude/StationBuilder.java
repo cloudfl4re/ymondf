@@ -104,10 +104,12 @@ public final class StationBuilder {
             }
             boolean known = sites.has(KEYS[index]);
             if (!known && !areaLoaded(level, SITES[index][0], SITES[index][1], LEGACY_RADIUS)) {
+                PENDING.add(index);
                 continue;
             }
             BlockPos site = known ? sites.get(KEYS[index]) : adoptOrResolve(level, index);
             if (!areaLoaded(level, site.getX(), site.getZ(), HALF + 1)) {
+                PENDING.add(index);
                 continue;
             }
             if (!known) {

@@ -63,6 +63,9 @@ public final class CredentialParts {
         if (!player.getInventory().add(stack)) {
             player.drop(stack, false);
         }
+        player.playNotifySound(
+                com.mornfire.ymondf.mc.registry.ModSounds.event("part.pickup"),
+                net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
     private CredentialParts() {

@@ -7,6 +7,7 @@ import com.mornfire.ymondf.content.world.MirrorRegion;
 import com.mornfire.ymondf.content.world.MirrorRegionCatalog;
 import com.mornfire.ymondf.core.ModId;
 import com.mornfire.ymondf.mc.archive.KeyCommands;
+import com.mornfire.ymondf.mc.prelude.PreludeCommands;
 import java.util.Map;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -41,7 +42,10 @@ public final class MirrorCommands {
                         .then(Commands.literal("grant")
                                 .then(Commands.argument("part", StringArgumentType.word())
                                         .suggests(KeyCommands::suggest)
-                                        .executes(KeyCommands::grant)))));
+                                        .executes(KeyCommands::grant))))
+                .then(Commands.literal("prelude")
+                        .requires(source -> source.hasPermission(2))
+                        .then(Commands.literal("reset").executes(PreludeCommands::reset))));
     }
 
     private static int status(CommandContext<CommandSourceStack> context) {

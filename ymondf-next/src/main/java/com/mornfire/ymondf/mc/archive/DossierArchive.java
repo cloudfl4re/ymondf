@@ -93,6 +93,9 @@ public final class DossierArchive implements DossierService {
         boolean partsComplete = CredentialLedger.complete(parts);
         if (partsComplete && !flags.has(ArchiveLedger.FLAG_CREDENTIAL_OPEN)) {
             flags.set(ArchiveLedger.FLAG_CREDENTIAL_OPEN, true);
+            player.playNotifySound(
+                    com.mornfire.ymondf.mc.registry.ModSounds.event("well.resonate"),
+                    net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
         }
         boolean credentialFull = partsComplete || flags.has(ArchiveLedger.FLAG_CREDENTIAL_OPEN);
         String code = credentialFull ? CredentialSegments.fullCode() : CredentialLedger.code(parts);
@@ -101,7 +104,11 @@ public final class DossierArchive implements DossierService {
         for (ArchiveLedger.Page page : ArchiveLedger.pages(progress)) {
             pages.add(switch (page) {
                 case TRANSFER -> ArchivePages.transfer(reception);
-                case OBSERVATION -> ArchivePages.observation();
+                case OBSERVATION -> ArchivePages.observation(
+                        player.getGameProfile().getName(),
+                        player.level().getDayTime() / 24000L,
+                        player.blockPosition(),
+                        player.level().getDifficulty().getKey());
                 case WINDLESS_RECORD -> ArchivePages.windlessRecord(windlessCleared);
                 case WINDLESS_LEAD -> ArchivePages.windlessLead(windlessCleared);
                 case CREDENTIAL -> ArchivePages.credential(credentialFull,
@@ -109,7 +116,11 @@ public final class DossierArchive implements DossierService {
                         YmondfConfig.CREDENTIAL_URL.get());
             });
         }
-        for (int number : collected(player)) {
+        List<Integer> collectedPages = collected(player);
+        if (collectedPages.size() >= 18) {
+            pages.add(ArchivePages.milestone(collectedPages.size()));
+        }
+        for (int number : collectedPages) {
             library.byNumber(number).ifPresent(article -> pages.add(
                     Component.translatable(article.titleKey())
                             .append(Component.literal("\n\n"))

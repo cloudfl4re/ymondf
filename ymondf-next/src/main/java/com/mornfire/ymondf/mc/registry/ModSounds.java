@@ -7,6 +7,7 @@ import com.mornfire.ymondf.core.ModId;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +15,7 @@ import java.util.Set;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModSounds {
@@ -28,8 +30,10 @@ public final class ModSounds {
         },
         {"music",
             "adventure_calm", "adventure_mid", "adventure_night", "moon_battle_theme",
-            "windless_storm", "windless_phase1", "windless_phase2",
+            "windless_storm", "windless_phase1", "windless_phase2", "original", "shell",
         },
+        {"ambience", "station", "passage"},
+        {"", "dossier.open", "part.pickup", "well.resonate", "receipt.print", "receipt.return"},
         {"voice",
             "altar_1", "altar_2", "altar_3", "altar_amethyst_1", "altar_amethyst_2",
             "altar_stone_1", "bed_foot_1", "choice_a_keep_gate_1", "choice_a_keep_gate_2",
@@ -896,10 +900,18 @@ public final class ModSounds {
         }
     }
 
+    private static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> BY_ID = new LinkedHashMap<>();
+
     private static void register(String prefix, String name) {
         String id = prefix.isEmpty() ? name : prefix + "/" + name;
         ResourceLocation location = ResourceLocation.fromNamespaceAndPath(ModId.MOD_ID, id);
-        SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(location));
+        BY_ID.put(id, SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(location)));
+    }
+
+    /** 已注册声音事件的取值入口；未注册的 id 退回主手拾取音，避免播报时抛异常。 */
+    public static SoundEvent event(String id) {
+        DeferredHolder<SoundEvent, SoundEvent> holder = BY_ID.get(id);
+        return holder == null ? net.minecraft.sounds.SoundEvents.ITEM_PICKUP : holder.get();
     }
 
     public static Set<String> registeredIds() {

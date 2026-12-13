@@ -43,6 +43,11 @@ public record DialogueNode(
         return continueText.isPresent() && next.isPresent();
     }
 
+    /** 有收束提示、但没有后继节点：应显示到玩家点击为止，而不是被静默跳过。 */
+    public boolean terminal() {
+        return continueText.isPresent() && next.isEmpty() && input.isEmpty();
+    }
+
     public boolean expectsInput() {
         return input.isPresent() && next.isPresent();
     }
