@@ -21,7 +21,8 @@
 │  ├─ design/                 ← 策划文档 01–10（从 ymondf-design 归位）
 │  ├─ B-LINE.md               ← B1–B7 交付、实机记录及 A 线接口
 │  ├─ B-SITES.md              ← 十个场地模板与坐标
-│  └─ ACCEPTANCE.md           ← 验收清单（逐条可勾，B 线照着跑）
+│  ├─ ACCEPTANCE.md           ← 验收清单（逐条可勾，B 线照着跑）
+│  └─ A9-RUNBOOK.md           ← 实机验收怎么开客户端、装什么、怎么记录
 ├─ web/receipt/               ← 离线移交回执，见 web/README.md
 ├─ gmld/                      ← 前置库源码（MIT；modId=gmld，版本 1.0.0）
 ├─ ymondf-next/               ← 主模组 0.4.1（分层重写后的本体）
