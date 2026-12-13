@@ -93,6 +93,14 @@ public final class ArchivePages {
         return text;
     }
 
+    public static Component receipt() {
+        return Component.empty()
+                .append(title("ymondf.dossier.receipt.title"))
+                .append(nl())
+                .append(nl())
+                .append(body(Component.translatable("ymondf.dossier.receipt.line")));
+    }
+
     private static Component body(Component component) {
         return component.copy().withStyle(Style.EMPTY.withColor(BODY_COLOR));
     }

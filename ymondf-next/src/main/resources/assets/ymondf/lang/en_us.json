@@ -1696,5 +1696,6 @@
   "ymondf.cine.cine_receipt.seg.3": "III · H9D · Herald",
   "ymondf.cine.cine_receipt.seg.4": "IV · N3R · Namer",
   "ymondf.cine.cine_receipt.seg.5": "V · W5S · Windless",
-  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k"
+  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k",
+  "ymondf.dossier.receipt.line": "Channel established"
 }

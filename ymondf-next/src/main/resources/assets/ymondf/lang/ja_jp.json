@@ -1696,5 +1696,6 @@
   "ymondf.cine.cine_receipt.seg.3": "Ⅲ · H9D · 伝令",
   "ymondf.cine.cine_receipt.seg.4": "Ⅳ · N3R · 名付け手",
   "ymondf.cine.cine_receipt.seg.5": "Ⅴ · W5S · 無風",
-  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k"
+  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k",
+  "ymondf.dossier.receipt.line": "回線は確立された"
 }

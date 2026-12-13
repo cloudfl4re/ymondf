@@ -114,6 +114,7 @@ public final class DossierArchive implements DossierService {
                 case CREDENTIAL -> ArchivePages.credential(credentialFull,
                         CredentialLedger.found(parts), CredentialSegments.PARTS.size(), code,
                         YmondfConfig.CREDENTIAL_URL.get());
+                case RECEIPT -> ArchivePages.receipt();
             });
         }
         List<Integer> collectedPages = collected(player);

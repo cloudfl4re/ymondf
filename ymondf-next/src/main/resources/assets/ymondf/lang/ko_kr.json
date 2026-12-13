@@ -1654,7 +1654,7 @@
   "subtitles.ymondf.well.resonate": "우물물이 공명함",
   "subtitles.ymondf.receipt.print": "수령증에 도장이 찍힘",
   "subtitles.ymondf.receipt.return": "기록이 돌아옴",
-  "ymondf.dossier.receipt.title": "수령증",
+  "ymondf.dossier.receipt.title": "접수증",
   "ymondf.dossier.receipt.channel": "통로가 열렸습니다",
   "ymondf.dossier.receipt.url": "확인 주소  %s",
   "item.ymondf.key_part_moon": "부품 · 월상",
@@ -1696,5 +1696,6 @@
   "ymondf.cine.cine_receipt.seg.3": "Ⅲ · H9D · 전령",
   "ymondf.cine.cine_receipt.seg.4": "Ⅳ · N3R · 작명자",
   "ymondf.cine.cine_receipt.seg.5": "Ⅴ · W5S · 무풍",
-  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k"
+  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k",
+  "ymondf.dossier.receipt.line": "회선이 개통되었다"
 }

@@ -1696,5 +1696,6 @@
   "ymondf.cine.cine_receipt.seg.3": "Ⅲ · H9D · 报信者",
   "ymondf.cine.cine_receipt.seg.4": "Ⅳ · N3R · 命名者",
   "ymondf.cine.cine_receipt.seg.5": "Ⅴ · W5S · 无风",
-  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k"
+  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k",
+  "ymondf.dossier.receipt.line": "已建立通道"
 }
