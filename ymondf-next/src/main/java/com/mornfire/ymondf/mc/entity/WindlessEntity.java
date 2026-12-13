@@ -404,6 +404,12 @@ public class WindlessEntity extends Mob {
         super.remove(reason);
     }
 
+    @Override
+    public void onRemovedFromLevel() {
+        this.bar.dispose();
+        super.onRemovedFromLevel();
+    }
+
     private void announce(ServerLevel level, String key) {
         for (ServerPlayer player : nearbyPlayers()) {
             announceTo(player, key);

@@ -3,7 +3,7 @@
  "duration": 661,
  "lock_movement": true,
  "letterbox": true,
- "skippable": false,
+ "skippable": true,
  "events": [
   {
    "time": 0,
