@@ -65,9 +65,13 @@
 - 客户端 `latest.log`：ERROR 0、Exception 0、缺贴图 0、缺音效 0。
 - 服务端 `latest.log`：运行期 ERROR 0、异常 0。
 
+## 许可
+
+本项目采用 **CC BY-NC-SA 4.0**（署名—非商业性使用—相同方式共享 4.0 国际）。你可以非商业地复制、修改与再分发，但必须署名、以相同许可发布，且不得用于商业用途；商业使用需另行授权。完整条款见仓库根目录 `LICENSE`。第三方组件（NeoForge、Minecraft、GeckoLib 等）保留其原始许可。
+
 ## 附件
 
 | 文件 | SHA-256 |
 | --- | --- |
-| `ymondf-0.4.1.jar` | `fc0529962de9e37c224993b1e09751a5d812441af11dc690146c78755dbab4d0` |
-| `gmld-1.0.0.jar` | `286e35b20e89d1c1d69222ae0dd1cb69c5a57ce32dc6ba601e891ba221a3f3d6` |
+| `ymondf-0.4.1.jar` | `25c891c5f4cd93bbf7fc7490cb738dd0a301c5b4b106352088cfaa2b71a19f7d` |
+| `gmld-1.0.0.jar` | `5920c757b398e8f7bf88e5c895f7208fc944691dfafea0c9f31e7ed977b4e648` |
