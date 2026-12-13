@@ -26,7 +26,7 @@
 │  ├─ A9-REPORT.md            ← A9 客户端实机验收与 9 项缺陷修复报告
 │  └─ A9-RUNBOOK.md           ← 实机验收怎么开客户端、装什么、怎么记录
 ├─ web/receipt/               ← 离线移交回执，见 web/README.md
-├─ gmld/                      ← 前置库源码（CC BY-NC-SA 4.0；modId=gmld，版本 1.0.0）
+├─ gmld/                      ← 前置库源码（MIT；modId=gmld，版本 1.0.0）
 ├─ ymondf-next/               ← 主模组 0.4.1（分层重写后的本体）
 │  ├─ src/main/java/          ← 代码：core / content / sim / mc / client 五层
 │  ├─ src/main/resources/     ← 贴图、模型、音效、语音、6 语言、数据包
@@ -192,15 +192,17 @@ A 线已完成服务端与静态校验；客户端 54 条用例按 [A9 客户端
 
 ## 许可
 
-本项目（代码、数据、贴图、音频、文案与文档）采用 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）** 许可：
+本项目采用**双协议**：
 
-- **署名**：转载或分发时注明作者（Mornfire / Mornfrost Office）与来源仓库；
-- **非商业**：不得用于商业用途；
-- **相同方式共享**：修改后的作品必须以同一许可发布。
+| 范围 | 许可 |
+| --- | --- |
+| 代码（`*.java`、构建脚本 `build.gradle` / `settings.gradle` / `tools/*.ps1`、`tools/*.py` 等） | [MIT](LICENSE)（完整文本见根目录 `LICENSE`，同时保留 `LICENSE-MIT` 副本） |
+| 内容（`src/main/resources/**` 下的贴图、模型、动画、音频、语言文件、数据 JSON，以及 `docs/` 中除代码片段外的文案与美术） | [CC BY-NC-SA 4.0](LICENSE-ASSETS)（署名—非商业性使用—相同方式共享） |
 
-完整条款见仓库根目录 [LICENSE](LICENSE)。商业使用需另行书面授权。
-
-第三方组件不受此许可约束：NeoForge、Minecraft、GeckoLib 及 `tools/libs/` 中随附的依赖库各自保留其原始许可。
+- 内容部分**必须署名**（Mornfire / Mornfrost Office 与来源仓库）、**不得商业使用**、**修改后须以同一许可发布**；商业授权需另行联系。
+- `gmld/` 是独立的代码库，整体按 **MIT** 授权。
+- 第三方组件（NeoForge、Minecraft、GeckoLib、`tools/libs/` 中的依赖等）保留其原始许可。
+- 若某文件同时包含代码与文案（例如 `*.java` 内的提示文本），以所在文件的类别为准：`*.java` 按 MIT，资源与文档按 CC BY-NC-SA 4.0。
 
 ## 六、参考文档
 

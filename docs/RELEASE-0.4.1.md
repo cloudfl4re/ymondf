@@ -10,8 +10,8 @@
 
 1. 安装 NeoForge 21.1.267（Minecraft 1.21.1）。
 2. 将以下文件放入 `mods/`：
-   - `ymondf-0.4.1.jar`（本模组）
-   - `gmld-1.0.0.jar`（对话/剧情框架，必装）
+| `ymondf-0.4.1.jar` | `4360db30b9f07ac1210f28a1cacc47f646b0d8f688aba7c73dced0b17319b0a9` |
+| `gmld-1.0.0.jar` | `28b3ee1790d2771f11208389bcd6424cabba1f89eb6fb18255f03cc8b2d3ee32` |
    - `geckolib-neoforge-1.21.1-4.9.3.jar`（模型与动画，必装）
 3. 首次进入新世界：睡过第一夜，醒来后背包会出现档案袋。
 
@@ -67,11 +67,18 @@
 
 ## 许可
 
-本项目采用 **CC BY-NC-SA 4.0**（署名—非商业性使用—相同方式共享 4.0 国际）。你可以非商业地复制、修改与再分发，但必须署名、以相同许可发布，且不得用于商业用途；商业使用需另行授权。完整条款见仓库根目录 `LICENSE`。第三方组件（NeoForge、Minecraft、GeckoLib 等）保留其原始许可。
+本项目采用**双协议**：
+
+- **代码**（Java 源码与构建脚本）采用 **MIT** 许可（根目录 `LICENSE`）；
+- **内容**（贴图、模型、动画、音频、语言文件、数据 JSON 与文案，位于 `src/main/resources/**` 与 `docs/`）采用 **CC BY-NC-SA 4.0**（根目录 `LICENSE-ASSETS`）：必须署名、不得商业使用、修改后以同一许可发布；
+- `gmld` 前置库整体为 MIT；
+- NeoForge、Minecraft、GeckoLib 等第三方组件保留其原始许可。
+
+商业使用与授权咨询请通过仓库 Issues 联系。
 
 ## 附件
 
 | 文件 | SHA-256 |
 | --- | --- |
-| `ymondf-0.4.1.jar` | `25c891c5f4cd93bbf7fc7490cb738dd0a301c5b4b106352088cfaa2b71a19f7d` |
-| `gmld-1.0.0.jar` | `5920c757b398e8f7bf88e5c895f7208fc944691dfafea0c9f31e7ed977b4e648` |
+| `ymondf-0.4.1.jar` | `4360db30b9f07ac1210f28a1cacc47f646b0d8f688aba7c73dced0b17319b0a9` |
+| `gmld-1.0.0.jar` | `28b3ee1790d2771f11208389bcd6424cabba1f89eb6fb18255f03cc8b2d3ee32` |

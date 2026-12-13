@@ -1268,4 +1268,4 @@ Quests.allIds(player)                           // 代码注册与数据包注�
 
 ## 许可
 
-CC BY-NC-SA 4.0  完整条款见本目录 LICENSE 文件
+MIT  完整条款见本目录 LICENSE 文件
