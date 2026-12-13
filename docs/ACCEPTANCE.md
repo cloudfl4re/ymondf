@@ -109,3 +109,6 @@
 【日志】logs/latest.log 第 … 行
 【截图】attach
 ```
+
+| 47 | 井中月时序 | 触发 `cine_well` | 演出 661 tick；台词落点 30/100/200/340/430/520；470 tick 日志/状态出现 phase `well_open` 与世界 flag `ymondf:well_open` | 待测 |
+| 48 | 五段掉落 | 分别击杀月神、守门者、报信者、命名者、无风 | 依次得到 M7K / G4T / H9D / N3R / W5S，顺序与档案第 9 页一致 | 待测 |
