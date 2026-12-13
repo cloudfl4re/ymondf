@@ -6,6 +6,8 @@
 环境：NeoForge 21.1.267、JDK 21、`gmld-1.0.0.jar` + `geckolib-neoforge-1.21.1-4.9.3.jar` + `ymondf-0.4.1.jar`。
 每次验收前备份世界；必要时先执行 `/ymondf prelude reset`。
 
+需要客户端的条目按 `docs/A9-CLIENT.md` 执行（分场景录屏脚本 + 证据格式）；该文件同时标明哪些条目已由专用服务端/静态数据覆盖。
+
 ## A. 启动与基础
 
 | # | 用例 | 步骤 | 通过标准 | 状态 |
