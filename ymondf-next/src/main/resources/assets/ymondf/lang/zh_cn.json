@@ -1680,5 +1680,21 @@
   "ymondf.prelude.reset.fail": "重置失败：需要玩家执行。",
   "entity.ymondf.elite_gatekeeper": "守门者",
   "entity.ymondf.elite_herald": "报信者",
-  "entity.ymondf.elite_namer": "命名者"
+  "entity.ymondf.elite_namer": "命名者",
+  "ymondf.shell.spawned": "「壳」已出现在你面前。",
+  "ymondf.shell.speak.1": "你带进来的东西，比你带出去的多。",
+  "ymondf.shell.speak.2": "第 %s 日。你还在写吗？",
+  "ymondf.shell.speak.3": "我知道你把什么埋在了 (%s)。",
+  "ymondf.shell.speak.4": "别翻到最后一页。",
+  "ymondf.shell.phase2": "壳的表面裂开了一道缝。",
+  "ymondf.shell.seize": "它伸手抽走了你的档案袋。",
+  "ymondf.shell.empty": "你身上没有档案袋。",
+  "ymondf.dossier.stolen": "档案袋被夺走了，暂时打不开。",
+  "ymondf.cine.cine_receipt.title": "回执",
+  "ymondf.cine.cine_receipt.seg.1": "Ⅰ · M7K · 月神",
+  "ymondf.cine.cine_receipt.seg.2": "Ⅱ · G4T · 守门者",
+  "ymondf.cine.cine_receipt.seg.3": "Ⅲ · H9D · 报信者",
+  "ymondf.cine.cine_receipt.seg.4": "Ⅳ · N3R · 命名者",
+  "ymondf.cine.cine_receipt.seg.5": "Ⅴ · W5S · 无风",
+  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k"
 }

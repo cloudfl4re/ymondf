@@ -51,7 +51,10 @@ public final class MirrorCommands {
                         .then(Commands.literal("spawn")
                                 .then(Commands.argument("variant", StringArgumentType.word())
                                         .suggests(EliteCommands.SUGGEST)
-                                        .executes(EliteCommands::spawn)))));
+                                        .executes(EliteCommands::spawn))))
+                .then(Commands.literal("shell")
+                        .requires(source -> source.hasPermission(2))
+                        .then(Commands.literal("spawn").executes(ShellCommands::spawn))));
     }
 
     private static int status(CommandContext<CommandSourceStack> context) {

@@ -13,6 +13,14 @@ public final class ModArenaEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.ENTITY_TYPE, ModId.MOD_ID);
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ShellEntity>> SHELL =
+            ENTITIES.register(RegistryIds.ENTITY_SHELL, () -> EntityType.Builder
+                    .<ShellEntity>of(ShellEntity::new, MobCategory.MONSTER)
+                    .sized(1.6F, 3.6F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build(RegistryIds.ENTITY_SHELL));
+
     public static final DeferredHolder<EntityType<?>, EntityType<MoonEntity>> MOON =
             ENTITIES.register(RegistryIds.ENTITY_MOON, () -> EntityType.Builder
                     .<MoonEntity>of(MoonEntity::new, MobCategory.MISC)
@@ -72,6 +80,7 @@ public final class ModArenaEntities {
                     .build(RegistryIds.ENTITY_AVATAR_FX));
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(SHELL.get(), ShellEntity.createAttributes());
         event.put(AVATAR.get(), MoonAvatarEntity.createAttributes());
         event.put(ALLY.get(), MoonAllyEntity.createAttributes());
         event.put(HUSK.get(), MoonHuskEntity.createAttributes());

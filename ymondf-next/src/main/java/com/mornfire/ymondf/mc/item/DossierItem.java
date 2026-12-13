@@ -1,7 +1,9 @@
 package com.mornfire.ymondf.mc.item;
 
+import com.mornfire.gmld.storystate.WorldState;
 import com.mornfire.ymondf.mc.YmondfMod;
 import com.mornfire.ymondf.mc.archive.DossierArchive;
+import com.mornfire.ymondf.mc.entity.ShellEntity;
 import com.mornfire.ymondf.mc.fragment.FragmentActions;
 import com.mornfire.ymondf.mc.net.DossierOpenPayload;
 import com.mornfire.ymondf.mc.net.DossierService;
@@ -37,6 +39,11 @@ public class DossierItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return InteractionResultHolder.success(stack);
+        }
+        if (WorldState.get(serverPlayer.serverLevel()).hasFlag(ShellEntity.FLAG_STOLEN)) {
+            serverPlayer.displayClientMessage(
+                    Component.translatable("ymondf.dossier.stolen"), true);
+            return InteractionResultHolder.fail(stack);
         }
         FragmentActions.onDossierOpened(serverPlayer);
         serverPlayer.playNotifySound(

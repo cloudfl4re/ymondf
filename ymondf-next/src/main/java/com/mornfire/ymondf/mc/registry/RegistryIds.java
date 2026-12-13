@@ -138,6 +138,7 @@ public final class RegistryIds {
     public static final String ENTITY_MOON_HUSK = "moon_husk";
     public static final String ENTITY_MOON_SHADE = "moon_shade";
     public static final String ENTITY_NPC = "npc";
+    public static final String ENTITY_SHELL = "shell";
     public static final String ENTITY_PHANTOM_ECHO = "phantom_echo";
     public static final String ENTITY_WIND_BULLET = "wind_bullet";
     public static final String ENTITY_WIND_CORE = "wind_core";
@@ -158,6 +159,7 @@ public final class RegistryIds {
             ENTITY_MOON_HUSK,
             ENTITY_MOON_SHADE,
             ENTITY_NPC,
+            ENTITY_SHELL,
             ENTITY_PHANTOM_ECHO,
             ENTITY_WIND_BULLET,
             ENTITY_WIND_CORE,

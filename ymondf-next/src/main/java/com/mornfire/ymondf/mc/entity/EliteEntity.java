@@ -37,7 +37,9 @@ public class EliteEntity extends Monster implements GeoEntity {
     public enum Variant {
         GATEKEEPER("gatekeeper", 1, 120.0F, 7.0F),
         HERALD("herald", 2, 90.0F, 6.0F),
-        NAMER("namer", 3, 110.0F, 8.0F);
+        NAMER("namer", 3, 110.0F, 8.0F),
+        MOON_PHASE("moon", -1, 80.0F, 5.0F),
+        WIND_GUST("windless", -1, 80.0F, 5.0F);
 
         private final String id;
         private final int partIndex;
@@ -149,6 +151,9 @@ public class EliteEntity extends Monster implements GeoEntity {
             return;
         }
         int part = getVariant().partIndex();
+        if (part < 0) {
+            return;
+        }
         if (!CredentialParts.present(player)[part]) {
             CredentialParts.grant(player, part);
         }

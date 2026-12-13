@@ -70,6 +70,7 @@ public final class ClientBootstrap {
         event.registerEntityRenderer(ModEliteEntities.GATEKEEPER.get(), EliteGeoRenderer::new);
         event.registerEntityRenderer(ModEliteEntities.HERALD.get(), EliteGeoRenderer::new);
         event.registerEntityRenderer(ModEliteEntities.NAMER.get(), EliteGeoRenderer::new);
+        event.registerEntityRenderer(ModArenaEntities.SHELL.get(), ShellGeoRenderer::new);
         event.registerEntityRenderer(ModPreludeEntities.NPC.get(), NpcRenderer::new);
         event.registerEntityRenderer(ModPreludeEntities.PHANTOM_ECHO.get(),
                 PhantomEchoRenderer::new);

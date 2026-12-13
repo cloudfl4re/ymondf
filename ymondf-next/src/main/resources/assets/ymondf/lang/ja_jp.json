@@ -1680,5 +1680,21 @@
   "ymondf.prelude.reset.fail": "リセット失敗：プレイヤーとして実行する必要がある。",
   "entity.ymondf.elite_gatekeeper": "門番",
   "entity.ymondf.elite_herald": "伝令",
-  "entity.ymondf.elite_namer": "名付け手"
+  "entity.ymondf.elite_namer": "名付け手",
+  "ymondf.shell.spawned": "「殻」が目の前に現れた。",
+  "ymondf.shell.speak.1": "持ち込んだものは、持ち帰るものより多い。",
+  "ymondf.shell.speak.2": "%s 日目。まだ書いているのか？",
+  "ymondf.shell.speak.3": "お前が何を (%s) に埋めたか知っている。",
+  "ymondf.shell.speak.4": "最後のページをめくるな。",
+  "ymondf.shell.phase2": "殻の表面に亀裂が走った。",
+  "ymondf.shell.seize": "それは手を伸ばし、お前のファイルケースを奪った。",
+  "ymondf.shell.empty": "ファイルケースを持っていない。",
+  "ymondf.dossier.stolen": "ファイルケースを奪われた。開けない。",
+  "ymondf.cine.cine_receipt.title": "受領書",
+  "ymondf.cine.cine_receipt.seg.1": "Ⅰ · M7K · 月神",
+  "ymondf.cine.cine_receipt.seg.2": "Ⅱ · G4T · 門番",
+  "ymondf.cine.cine_receipt.seg.3": "Ⅲ · H9D · 伝令",
+  "ymondf.cine.cine_receipt.seg.4": "Ⅳ · N3R · 名付け手",
+  "ymondf.cine.cine_receipt.seg.5": "Ⅴ · W5S · 無風",
+  "ymondf.cine.cine_receipt.url": "mornfire.github.io/ymondf/k"
 }
