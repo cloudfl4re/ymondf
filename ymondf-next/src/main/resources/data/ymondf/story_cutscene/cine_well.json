@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "duration": 961,
+ "duration": 661,
  "lock_movement": true,
  "letterbox": true,
  "skippable": false,
@@ -9,21 +9,30 @@
    "time": 0,
    "fade": {
     "to": 1.0,
-    "ticks": 20
+    "ticks": 1
    },
    "actions": []
   },
   {
-   "time": 40,
+   "time": 20,
    "fade": {
     "to": 0.0,
-    "ticks": 30
+    "ticks": 24
    },
    "actions": []
   },
   {
-   "time": 80,
-   "duration": 103,
+   "time": 25,
+   "sound": {
+    "sound": "minecraft:block.conduit.ambient",
+    "volume": 0.6,
+    "pitch": 0.6
+   },
+   "actions": []
+  },
+  {
+   "time": 30,
+   "duration": 70,
    "text": {
     "translate": "ymondf.cine.cine_well.1"
    },
@@ -31,8 +40,8 @@
    "actions": []
   },
   {
-   "time": 215,
-   "duration": 94,
+   "time": 100,
+   "duration": 90,
    "text": {
     "translate": "ymondf.cine.cine_well.2"
    },
@@ -40,25 +49,31 @@
    "actions": []
   },
   {
-   "time": 343,
-   "duration": 103,
+   "time": 200,
+   "duration": 80,
    "text": {
     "translate": "ymondf.cine.cine_well.3"
    },
    "voice": "ymondf:voice/cine_cine_well_3",
-   "actions": []
+   "actions": [],
+   "sound": {
+    "sound": "minecraft:block.amethyst_block.chime",
+    "volume": 0.9,
+    "pitch": 1.4
+   }
   },
   {
-   "time": 455,
-   "fade": {
-    "to": 1.0,
-    "ticks": 20
+   "time": 300,
+   "sound": {
+    "sound": "minecraft:block.amethyst_block.resonate",
+    "volume": 1.0,
+    "pitch": 0.6
    },
    "actions": []
   },
   {
-   "time": 495,
-   "duration": 90,
+   "time": 340,
+   "duration": 40,
    "text": {
     "translate": "ymondf.cine.cine_well.4"
    },
@@ -66,15 +81,16 @@
    "actions": []
   },
   {
-   "time": 604,
-   "fade": {
-    "to": 0.0,
-    "ticks": 25
+   "time": 380,
+   "sound": {
+    "sound": "minecraft:block.conduit.activate",
+    "volume": 0.9,
+    "pitch": 0.8
    },
    "actions": []
   },
   {
-   "time": 644,
+   "time": 430,
    "duration": 100,
    "text": {
     "translate": "ymondf.cine.cine_well.5"
@@ -83,20 +99,44 @@
    "actions": []
   },
   {
-   "time": 811,
-   "fade": {
-    "to": 1.0,
-    "ticks": 20
-   },
-   "actions": []
+   "time": 470,
+   "actions": [
+    {
+     "type": "set_phase",
+     "phase": "well_open"
+    },
+    {
+     "type": "set_flag",
+     "flag": "ymondf:well_open",
+     "value": true,
+     "scope": "world"
+    }
+   ]
   },
   {
-   "time": 851,
+   "time": 520,
    "duration": 90,
    "text": {
     "translate": "ymondf.cine.cine_well.6"
    },
    "voice": "ymondf:voice/cine_cine_well_6",
+   "actions": []
+  },
+  {
+   "time": 560,
+   "sound": {
+    "sound": "minecraft:item.book.page_turn",
+    "volume": 0.8,
+    "pitch": 1.0
+   },
+   "actions": []
+  },
+  {
+   "time": 620,
+   "fade": {
+    "to": 1.0,
+    "ticks": 20
+   },
    "actions": []
   }
  ]

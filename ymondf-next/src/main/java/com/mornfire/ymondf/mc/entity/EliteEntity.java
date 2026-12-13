@@ -35,9 +35,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class EliteEntity extends Monster implements GeoEntity {
 
     public enum Variant {
-        GATEKEEPER("gatekeeper", 0, 120.0F, 7.0F),
-        HERALD("herald", 1, 90.0F, 6.0F),
-        NAMER("namer", 2, 110.0F, 8.0F);
+        GATEKEEPER("gatekeeper", 1, 120.0F, 7.0F),
+        HERALD("herald", 2, 90.0F, 6.0F),
+        NAMER("namer", 3, 110.0F, 8.0F);
 
         private final String id;
         private final int partIndex;
