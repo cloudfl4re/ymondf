@@ -44,6 +44,16 @@
 
 ---
 
+## 静态内容校验（每次提交前）
+
+```bash
+python tools/validate_content.py
+```
+
+它检查：演出/对话/任务里引用的 `ymondf:` 音效都在 sounds.json、每条配音都有 ogg 与声音事件、每句 `ymondf.*` 文案键都在 zh_cn、演出时间轴有序且不超出 duration。0 问题退出码 0。
+
+---
+
 ## 附录：专用服务端冒烟（服务端侧用例，本轮已跑）
 
 客户端不可用时的降级验证：用 NeoForge 21.1.267 专用服务端加载 `ymondf-0.4.1.jar`，通过 RCON 执行命令、检查实体数据与方块写入。
