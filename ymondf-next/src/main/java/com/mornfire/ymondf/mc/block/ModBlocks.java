@@ -65,6 +65,23 @@ public final class ModBlocks {
     public static final DeferredItem<BlockItem> ROEMOOR_PLANKS_ITEM =
             blockItem(ROEMOOR_PLANKS, RegistryIds.ITEM_ROEMOOR_PLANKS);
 
+    public static final DeferredBlock<Block> PASSAGE_SOCKET =
+            stone(RegistryIds.BLOCK_PASSAGE_SOCKET);
+    public static final DeferredBlock<Block> PASSAGE_SOCKET_MIRRORED =
+            stone(RegistryIds.BLOCK_PASSAGE_SOCKET_MIRRORED);
+    public static final DeferredBlock<Block> STATION_INLAY =
+            stone(RegistryIds.BLOCK_STATION_INLAY);
+    public static final DeferredBlock<Block> STATION_INLAY_MIRRORED =
+            stone(RegistryIds.BLOCK_STATION_INLAY_MIRRORED);
+    public static final DeferredBlock<Block> WELL_RIM =
+            stone(RegistryIds.BLOCK_WELL_RIM);
+    public static final DeferredBlock<Block> WELL_RIM_MIRRORED =
+            stone(RegistryIds.BLOCK_WELL_RIM_MIRRORED);
+    public static final DeferredBlock<Block> WELL_SOCKET =
+            stone(RegistryIds.BLOCK_WELL_SOCKET);
+    public static final DeferredBlock<Block> WELL_SOCKET_MIRRORED =
+            stone(RegistryIds.BLOCK_WELL_SOCKET_MIRRORED);
+
     public static final List<DeferredItem<BlockItem>> BUILDING_ITEMS = List.of(
             CHALK_LOG_ITEM, CHALK_WOOD_ITEM, CHALK_PLANKS_ITEM,
             SKYRAIN_LOG_ITEM, SKYRAIN_WOOD_ITEM, SKYRAIN_PLANKS_ITEM,
@@ -89,6 +106,15 @@ public final class ModBlocks {
                         .strength(2.0F, 3.0F)
                         .sound(SoundType.WOOD)
                         .ignitedByLava());
+    }
+
+    private static DeferredBlock<Block> stone(String name) {
+        return BLOCKS.registerBlock(name, Block::new,
+                BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.STONE)
+                        .requiresCorrectToolForDrops()
+                        .strength(3.5F, 9.0F)
+                        .sound(SoundType.STONE));
     }
 
     private static DeferredItem<BlockItem> blockItem(DeferredBlock<Block> block, String name) {

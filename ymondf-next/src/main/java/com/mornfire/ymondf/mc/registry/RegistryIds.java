@@ -68,6 +68,15 @@ public final class RegistryIds {
     public static final String BLOCK_SKYRAIN_PLANKS = "skyrain_planks";
     public static final String BLOCK_SKYRAIN_WOOD = "skyrain_wood";
 
+    public static final String BLOCK_PASSAGE_SOCKET = "passage_socket";
+    public static final String BLOCK_PASSAGE_SOCKET_MIRRORED = "passage_socket_mirrored";
+    public static final String BLOCK_STATION_INLAY = "station_inlay";
+    public static final String BLOCK_STATION_INLAY_MIRRORED = "station_inlay_mirrored";
+    public static final String BLOCK_WELL_RIM = "well_rim";
+    public static final String BLOCK_WELL_RIM_MIRRORED = "well_rim_mirrored";
+    public static final String BLOCK_WELL_SOCKET = "well_socket";
+    public static final String BLOCK_WELL_SOCKET_MIRRORED = "well_socket_mirrored";
+
     public static final List<String> BLOCKS = List.of(
             BLOCK_CHALK_LOG,
             BLOCK_CHALK_PLANKS,
@@ -77,7 +86,15 @@ public final class RegistryIds {
             BLOCK_ROEMOOR_WOOD,
             BLOCK_SKYRAIN_LOG,
             BLOCK_SKYRAIN_PLANKS,
-            BLOCK_SKYRAIN_WOOD
+            BLOCK_SKYRAIN_WOOD,
+            BLOCK_PASSAGE_SOCKET,
+            BLOCK_PASSAGE_SOCKET_MIRRORED,
+            BLOCK_STATION_INLAY,
+            BLOCK_STATION_INLAY_MIRRORED,
+            BLOCK_WELL_RIM,
+            BLOCK_WELL_RIM_MIRRORED,
+            BLOCK_WELL_SOCKET,
+            BLOCK_WELL_SOCKET_MIRRORED
     );
 
     public static final String COMPONENT_DOSSIER = "dossier";
