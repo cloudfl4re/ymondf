@@ -41,3 +41,27 @@
 
 - 网页落地页（`web/receipt/`）尚未公开部署，A9 只验游戏内回执页文本，不验网页。
 - 手柄、多人跨维度、旧存档迁移（0.3.x → 0.4.1）不在 53 条内，单独排期。
+
+---
+
+## 附录：专用服务端冒烟（服务端侧用例，本轮已跑）
+
+客户端不可用时的降级验证：用 NeoForge 21.1.267 专用服务端加载 `ymondf-0.4.1.jar`，通过 RCON 执行命令、检查实体数据与方块写入。
+
+准备（`a9-server`，不入库）：
+
+1. 下载 1.21.1 `server.jar` 与 `neoforge-installer.jar`（21.1.267）；
+2. 安装器需在线下载 libraries，可用 Python 预先拉取 `install_profile.json`/version json 里的全部 artifact 到 `libraries/`（校验 sha1）后再运行安装器；
+3. `eula=true`；`server.properties` 设 `online-mode=false`、`enable-rcon=true`、`rcon.password=devpass`、`rcon.port=25575`；
+4. `mods/` 放 geckolib、`gmld-1.0.0.jar`、`ymondf-0.4.1.jar`；启动
+   `java -Xmx3G @user_jvm_args.txt @libraries/net/neoforged/neoforge/21.1.267/win_args.txt nogui`。
+
+本轮结果：
+
+- 启动干净（`Done (8.541s)!`），无 cutscene/资源载入错误；
+- `ymondf mirror status` 列出 5 个区域（station_a/b/c、well、passage），`ymondf mirror on` -> 写入 1221/552/359 块，`ymondf mirror off` -> 全部回滚为 `applied=false`、`blocks=0`；
+- `summon ymondf:elite_gatekeeper` / `elite_herald` / `elite_namer` / `shell` 均成功；壳实体数据含 `Health: 500.0f`、`Armor: 10.0`、`Stage: 0`、`Stolen: {}`；
+- `setblock` 八个装饰方块（`passage_socket`、`station_inlay_mirrored`、`well_socket` 等）均成功；
+- `/ymondf elite spawn` 与 `/ymondf key status` 需要玩家（控制台返回 "A player is required"），属预期。
+
+未覆盖：客户端渲染、交互面板、声音实际播放、界面与光效——这些仍需真实客户端（用例 1-18、23、25-29、32-53）。
