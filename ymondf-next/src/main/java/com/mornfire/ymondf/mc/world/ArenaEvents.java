@@ -35,9 +35,12 @@ public final class ArenaEvents {
             return;
         }
         ChunkPos pos = event.getChunk().getPos();
-
-        ArenaBuilder.padVoidChunk(level, pos);
-        ArenaBuilder.buildChunk(level, pos);
+        YmondfMod.services().get(TickScheduler.class).after(1, () -> {
+            if (level.getChunkSource().getChunkNow(pos.x, pos.z) != null) {
+                ArenaBuilder.padVoidChunk(level, pos);
+                ArenaBuilder.buildChunk(level, pos);
+            }
+        });
     }
 
     @SubscribeEvent

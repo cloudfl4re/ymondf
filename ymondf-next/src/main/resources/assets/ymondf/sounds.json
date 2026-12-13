@@ -122,7 +122,8 @@
         "name": "ymondf:music/moon_phase_s2",
         "stream": true
       }
-    ]
+    ],
+    "subtitle": "subtitles.ymondf.moon_phase.s2"
   },
   "music/windless_phase1": {
     "sounds": [

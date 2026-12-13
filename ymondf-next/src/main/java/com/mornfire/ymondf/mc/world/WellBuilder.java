@@ -1,6 +1,7 @@
 package com.mornfire.ymondf.mc.world;
 
 import com.mornfire.ymondf.core.ModId;
+import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -10,7 +11,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @EventBusSubscriber(modid = ModId.MOD_ID)
 public final class WellBuilder {
@@ -20,6 +23,7 @@ public final class WellBuilder {
     private static final int DEPTH = 7;
     private static final int SEARCH_RADIUS = 40;
     private static final int SEARCH_STEP = 8;
+    private static final AtomicBoolean PENDING = new AtomicBoolean();
 
     public static BlockPos resolved(ServerLevel level) {
         SiteData data = SiteData.get(level);
@@ -32,14 +36,21 @@ public final class WellBuilder {
             return;
         }
         ChunkPos loaded = event.getChunk().getPos();
-        for (int dx = -3; dx <= 3; dx++) {
-            for (int dz = -3; dz <= 3; dz++) {
-                if (loaded.x == (NOMINAL_X >> 4) + dx && loaded.z == (NOMINAL_Z >> 4) + dz) {
-                    ensure(level);
-                    return;
-                }
-            }
+        if (Math.abs(loaded.x - (NOMINAL_X >> 4)) <= 3 && Math.abs(loaded.z - (NOMINAL_Z >> 4)) <= 3) {
+            PENDING.set(true);
         }
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if (PENDING.compareAndSet(true, false)) {
+            ensure(event.getServer().overworld());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        PENDING.set(false);
     }
 
     @SubscribeEvent
@@ -64,8 +75,8 @@ public final class WellBuilder {
         SiteData data = SiteData.get(level);
         if (data.has(KEY)) {
             BlockPos known = data.get(KEY);
-            if (level.hasChunkAt(known)
-                    && level.getBlockState(known.below(DEPTH)).is(Blocks.CHISELED_STONE_BRICKS)) {
+            if (level.getChunkSource().getChunkNow(known.getX() >> 4, known.getZ() >> 4) == null
+                    || level.getBlockState(known.below(DEPTH)).is(Blocks.CHISELED_STONE_BRICKS)) {
                 return;
             }
         }
@@ -87,7 +98,7 @@ public final class WellBuilder {
             for (int dz = -SEARCH_RADIUS; dz <= SEARCH_RADIUS; dz += SEARCH_STEP) {
                 int x = NOMINAL_X + dx;
                 int z = NOMINAL_Z + dz;
-                if (!level.hasChunk(x >> 4, z >> 4)) {
+                if (level.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) {
                     continue;
                 }
                 for (int y = level.getMaxBuildHeight() - 1; y > level.getMinBuildHeight(); y--) {
@@ -107,7 +118,7 @@ public final class WellBuilder {
                 double angle = (Math.PI * 2.0 / steps) * step;
                 int x = NOMINAL_X + (int) Math.round(Math.cos(angle) * radius);
                 int z = NOMINAL_Z + (int) Math.round(Math.sin(angle) * radius);
-                if (!level.hasChunk(x >> 4, z >> 4)) {
+                if (!level.hasChunksAt(x - 2, z - 2, x + 2, z + 2)) {
                     continue;
                 }
                 int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);

@@ -9,6 +9,8 @@ import com.mornfire.ymondf.mc.registry.ModDataComponents;
 import com.mornfire.ymondf.mc.registry.ModItems;
 import com.mornfire.ymondf.mc.world.SiteData;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -41,13 +43,17 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @EventBusSubscriber(modid = ModId.MOD_ID)
 public final class StationBuilder {
 
     private static final int[][] SITES = {{280, -260}, {340, 300}, {-320, 120}};
     private static final String[] KEYS = {"station_a", "station_b", "station_c"};
+    private static final Set<Integer> PENDING = ConcurrentHashMap.newKeySet();
+    private static final int LEGACY_RADIUS = 16;
     private static final int SITE_SEARCH = 96;
     private static final int SITE_SEARCH_STEP = 8;
     private static final int COARSE_RANGE = SITE_SEARCH + 32;
@@ -76,39 +82,50 @@ public final class StationBuilder {
         ChunkPos loaded = event.getChunk().getPos();
         int centerX = loaded.getMinBlockX() + 8;
         int centerZ = loaded.getMinBlockZ() + 8;
-        if (farFromAllSites(centerX, centerZ)) {
-            return;
-        }
-        SiteData sites = SiteData.get(level);
         for (int index = 0; index < SITES.length; index++) {
             int dx = centerX - SITES[index][0];
             int dz = centerZ - SITES[index][1];
-            if (dx * dx + dz * dz > COARSE_RANGE * COARSE_RANGE) {
-                continue;
+            if (dx * dx + dz * dz <= COARSE_RANGE * COARSE_RANGE) {
+                PENDING.add(index);
             }
-            BlockPos site = sites.has(KEYS[index]) ? sites.get(KEYS[index])
-                    : adoptOrResolve(level, index);
-            if (!touches(loaded, site.getX(), site.getZ())
-                    || !footprintLoaded(level, site.getX(), site.getZ())) {
-                continue;
-            }
-            if (!sites.has(KEYS[index])) {
-                sites.put(KEYS[index], site);
-            }
-            ensure(level, index, sites);
         }
     }
 
-    private static boolean farFromAllSites(int centerX, int centerZ) {
-        int limit = COARSE_RANGE * COARSE_RANGE;
-        for (int[] site : SITES) {
-            int dx = centerX - site[0];
-            int dz = centerZ - site[1];
-            if (dx * dx + dz * dz <= limit) {
-                return false;
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if (PENDING.isEmpty()) {
+            return;
+        }
+        ServerLevel level = event.getServer().overworld();
+        SiteData sites = SiteData.get(level);
+        for (int index = 0; index < SITES.length; index++) {
+            if (!PENDING.remove(index)) {
+                continue;
+            }
+            boolean known = sites.has(KEYS[index]);
+            if (!known && !areaLoaded(level, SITES[index][0], SITES[index][1], LEGACY_RADIUS)) {
+                continue;
+            }
+            BlockPos site = known ? sites.get(KEYS[index]) : adoptOrResolve(level, index);
+            if (!areaLoaded(level, site.getX(), site.getZ(), HALF + 1)) {
+                continue;
+            }
+            if (!known) {
+                sites.put(KEYS[index], site);
+            }
+            if (!NpcSpawner.ready(level, site)) {
+                PENDING.add(index);
+                continue;
+            }
+            if (ensure(level, index, sites)) {
+                NpcSpawner.place(level, index, site);
             }
         }
-        return true;
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        PENDING.clear();
     }
 
     public static BlockPos resolveSite(ServerLevel level, int baseX, int baseZ) {
@@ -136,8 +153,8 @@ public final class StationBuilder {
 
     public static BlockPos findExisting(ServerLevel level, int x, int z) {
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) + 14;
-        for (int dx = -16; dx <= 16; dx += 2) {
-            for (int dz = -16; dz <= 16; dz += 2) {
+        for (int dx = -LEGACY_RADIUS; dx <= LEGACY_RADIUS; dx += 2) {
+            for (int dz = -LEGACY_RADIUS; dz <= LEGACY_RADIUS; dz += 2) {
                 for (int y = top; y > top - 44; y--) {
                     if (y <= level.getMinBuildHeight()) {
                         break;
@@ -157,16 +174,16 @@ public final class StationBuilder {
         return legacy != null ? legacy : resolveSite(level, SITES[index][0], SITES[index][1]);
     }
 
-    private static void ensure(ServerLevel level, int index, SiteData sites) {
+    private static boolean ensure(ServerLevel level, int index, SiteData sites) {
         BlockPos site = sites.get(KEYS[index]);
-        if (!level.hasChunkAt(site) || !footprintLoaded(level, site.getX(), site.getZ())
-                || built(level, site.getX(), site.getZ())) {
-            return;
+        if (built(level, site.getX(), site.getZ())) {
+            return true;
         }
         if (!libraryReady()) {
-            return;
+            return false;
         }
         build(level, index, site.getX(), site.getY(), site.getZ());
+        return true;
     }
 
     private static boolean libraryReady() {
@@ -187,15 +204,16 @@ public final class StationBuilder {
         }
         SiteData sites = SiteData.get(level);
         for (int index = 0; index < SITES.length; index++) {
+            if (!sites.has(KEYS[index])) {
+                continue;
+            }
             BlockPos site = sites.get(KEYS[index]);
             double dx = player.getX() - site.getX();
             double dz = player.getZ() - site.getZ();
             if (dx * dx + dz * dz > NOTICE_RANGE * NOTICE_RANGE) {
                 continue;
             }
-            ensure(level, index, sites);
-            BlockPos real = sites.get(KEYS[index]);
-            if (!built(level, real.getX(), real.getZ())) {
+            if (!areaLoaded(level, site.getX(), site.getZ(), HALF + 1) || !ensure(level, index, sites)) {
                 continue;
             }
             StoryProgressFlags.of(player).set(FLAG_STATIONS, true);
@@ -436,16 +454,10 @@ public final class StationBuilder {
                 : Blocks.COBBLESTONE.defaultBlockState();
     }
 
-    private static boolean touches(ChunkPos chunk, int x, int z) {
-        int dx = chunk.x - (x >> 4);
-        int dz = chunk.z - (z >> 4);
-        return dx >= -1 && dx <= 1 && dz >= -1 && dz <= 1;
-    }
-
-    private static boolean footprintLoaded(ServerLevel level, int x, int z) {
-        for (int chunkX = (x - HALF) >> 4; chunkX <= (x + HALF) >> 4; chunkX++) {
-            for (int chunkZ = (z - HALF) >> 4; chunkZ <= (z + HALF) >> 4; chunkZ++) {
-                if (!level.hasChunkAt(new BlockPos(chunkX << 4, 0, chunkZ << 4))) {
+    private static boolean areaLoaded(ServerLevel level, int x, int z, int radius) {
+        for (int chunkX = (x - radius) >> 4; chunkX <= (x + radius) >> 4; chunkX++) {
+            for (int chunkZ = (z - radius) >> 4; chunkZ <= (z + radius) >> 4; chunkZ++) {
+                if (level.getChunkSource().getChunkNow(chunkX, chunkZ) == null) {
                     return false;
                 }
             }

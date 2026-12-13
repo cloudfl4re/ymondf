@@ -12,7 +12,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -372,10 +371,8 @@ public final class WindlessArena {
 
     @SubscribeEvent
     public static void onAddReloadListener(AddReloadListenerEvent event) {
-        event.addListener((barrier, manager, prepProfiler, reloadProfiler, background, game) -> {
-            game.execute(SPECS::clear);
-            return CompletableFuture.completedFuture(null);
-        });
+        event.addListener((barrier, manager, prepProfiler, reloadProfiler, background, game) ->
+                barrier.wait(null).thenRunAsync(SPECS::clear, game));
     }
 
     @SubscribeEvent
