@@ -97,7 +97,7 @@ public final class DossierArchive implements DossierService {
                     com.mornfire.ymondf.mc.registry.ModSounds.event("well.resonate"),
                     net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
         }
-        boolean credentialFull = partsComplete || flags.has(ArchiveLedger.FLAG_CREDENTIAL_OPEN);
+        boolean credentialFull = partsComplete;
         String code = credentialFull ? CredentialSegments.fullCode() : CredentialLedger.code(parts);
 
         List<Component> pages = new ArrayList<>();
