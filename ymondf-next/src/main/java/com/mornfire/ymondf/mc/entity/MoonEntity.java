@@ -545,6 +545,13 @@ public class MoonEntity extends Entity {
     }
 
     @Override
+    public void onRemovedFromLevel() {
+        ACTIVE.remove(this.level().dimension(), this);
+        this.bar.dispose();
+        super.onRemovedFromLevel();
+    }
+
+    @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
 
         tag.putFloat("Progress", getProgress());

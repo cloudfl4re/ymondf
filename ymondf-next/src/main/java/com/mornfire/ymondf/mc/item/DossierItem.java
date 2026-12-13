@@ -1,6 +1,6 @@
 package com.mornfire.ymondf.mc.item;
 
-import com.mornfire.gmld.storystate.WorldState;
+import com.mornfire.gmld.storystate.StoryProgress;
 import com.mornfire.ymondf.mc.YmondfMod;
 import com.mornfire.ymondf.mc.archive.DossierArchive;
 import com.mornfire.ymondf.mc.entity.ShellEntity;
@@ -40,7 +40,7 @@ public class DossierItem extends Item {
         if (!(player instanceof ServerPlayer serverPlayer)) {
             return InteractionResultHolder.success(stack);
         }
-        if (WorldState.get(serverPlayer.serverLevel()).hasFlag(ShellEntity.FLAG_STOLEN)) {
+        if (StoryProgress.of(serverPlayer).hasFlag(ShellEntity.FLAG_STOLEN)) {
             serverPlayer.displayClientMessage(
                     Component.translatable("ymondf.dossier.stolen"), true);
             return InteractionResultHolder.fail(stack);

@@ -1,5 +1,6 @@
 package com.mornfire.ymondf.mc.archive;
 
+import com.mornfire.ymondf.mc.combat.MoonDefeatedEvent;
 import com.mornfire.ymondf.mc.entity.MoonEntity;
 import com.mornfire.ymondf.mc.entity.WindlessEntity;
 import net.minecraft.server.level.ServerLevel;
@@ -47,6 +48,19 @@ public final class KeyPartDrops {
             return;
         }
         CredentialParts.grant(player, part);
+    }
+
+    @SubscribeEvent
+    public static void onMoonDefeated(MoonDefeatedEvent event) {
+        MoonEntity moon = event.getMoon();
+        if (!(moon.level() instanceof ServerLevel level)) {
+            return;
+        }
+        for (ServerPlayer player : level.players()) {
+            if (!player.isSpectator() && !CredentialParts.present(player)[0]) {
+                CredentialParts.grant(player, 0);
+            }
+        }
     }
 
     private static int partFor(net.minecraft.world.entity.Entity entity) {

@@ -120,7 +120,7 @@ public final class DossierArchive implements DossierService {
         List<Integer> collectedPages = collected(player);
         for (int threshold : new int[] {18, 36, 54}) {
             if (collectedPages.size() >= threshold) {
-                pages.add(ArchivePages.milestone(threshold));
+                pages.add(ArchivePages.milestone(threshold, collectedPages.size()));
             }
         }
         for (int number : collectedPages) {

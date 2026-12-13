@@ -101,6 +101,16 @@ public final class Dialogues {
             return;
         }
         List<DialogueOption> available = availableOptions(player, node);
+        if (available.isEmpty() && index == 0) {
+            if (node.waitsForClick() && node.next().isPresent()) {
+                advance(player, session.dialogue(), definition.get(), node.next().get(), 0);
+                return;
+            }
+            if (node.terminal()) {
+                stop(player);
+                return;
+            }
+        }
         if (index < 0 || index >= available.size()) {
             render(player, session.dialogue(), definition.get(), session.node(), node);
             return;
@@ -252,7 +262,7 @@ public final class Dialogues {
             present(player, dialogue, definition, nodeId, node, available, Optional.empty());
             return;
         }
-        if (node.waitsForClick()) {
+        if (node.waitsForClick() || node.terminal()) {
             present(player, dialogue, definition, nodeId, node, List.of(node.continueOption()), Optional.empty());
             return;
         }

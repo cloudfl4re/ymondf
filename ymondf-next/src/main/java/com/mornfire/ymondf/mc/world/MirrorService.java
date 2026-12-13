@@ -119,9 +119,7 @@ public final class MirrorService {
             while (index < entries.size() && processed < budget) {
                 Map.Entry<BlockPos, BlockState> entry = entries.get(index++);
                 processed++;
-                if (level.hasChunkAt(entry.getKey())) {
-                    level.setBlock(entry.getKey(), entry.getValue(), 2);
-                }
+                level.setBlock(entry.getKey(), entry.getValue(), 2);
             }
             if (index < entries.size()) {
                 return false;
@@ -193,10 +191,16 @@ public final class MirrorService {
                 continue;
             }
             BlockPos origin = anchor(level, region);
+            int minX = origin.getX() + region.offsetX();
+            int minY = origin.getY() + region.offsetY();
+            int minZ = origin.getZ() + region.offsetZ();
+            if (!regionLoaded(level, minX, minZ, region.sizeX(), region.sizeZ())) {
+                continue;
+            }
             List<MirrorPlanner.Cell> cells = MirrorPlanner.plan(
-                    origin.getX() + region.offsetX(),
-                    origin.getY() + region.offsetY(),
-                    origin.getZ() + region.offsetZ(),
+                    minX,
+                    minY,
+                    minZ,
                     region.sizeX(), region.sizeY(), region.sizeZ(),
                     region.flipX(), region.replace(),
                     (x, y, z) -> BuiltInRegistries.BLOCK
@@ -244,6 +248,21 @@ public final class MirrorService {
             }
         }
         return false;
+    }
+
+    private static boolean regionLoaded(ServerLevel level, int minX, int minZ, int sizeX, int sizeZ) {
+        int minChunkX = minX >> 4;
+        int maxChunkX = (minX + sizeX - 1) >> 4;
+        int minChunkZ = minZ >> 4;
+        int maxChunkZ = (minZ + sizeZ - 1) >> 4;
+        for (int cx = minChunkX; cx <= maxChunkX; cx++) {
+            for (int cz = minChunkZ; cz <= maxChunkZ; cz++) {
+                if (level.getChunkSource().getChunkNow(cx, cz) == null) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private static BlockPos anchor(ServerLevel level, MirrorRegion region) {

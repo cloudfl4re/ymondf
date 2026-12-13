@@ -18,6 +18,7 @@ public final class PreludeCommands {
         AltarEvents.FLAG_DIM,
         AltarEvents.FLAG_LAUNCHING,
         DreamSequence.FLAG_DREAM_DONE,
+        "ymondf:prelude_page_110",
         ProgressKeys.PROLOGUE_READ,
         ProgressKeys.PAGE_BASE_INIT,
         ProgressKeys.MUTATION,
@@ -37,6 +38,7 @@ public final class PreludeCommands {
         flags.setCounter(ProgressKeys.PAGES, 0);
         flags.setCounter(ProgressKeys.PAGE_BASELINE, 0);
         flags.setCounter(ProgressKeys.SANITY, 100);
+        DreamSequence.forget(player);
         removeDossier(player);
         player.inventoryMenu.broadcastChanges();
         context.getSource().sendSuccess(
@@ -45,8 +47,12 @@ public final class PreludeCommands {
     }
 
     private static void removeDossier(ServerPlayer player) {
-        player.getInventory().items.removeIf(stack -> stack.is(ModItems.DOSSIER.get()));
-        player.getInventory().offhand.removeIf(stack -> stack.is(ModItems.DOSSIER.get()));
+        var inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            if (inventory.getItem(slot).is(ModItems.DOSSIER.get())) {
+                inventory.setItem(slot, net.minecraft.world.item.ItemStack.EMPTY);
+            }
+        }
     }
 
     private PreludeCommands() {

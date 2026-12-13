@@ -59,6 +59,10 @@ public final class ArchivePages {
 
     public static Component milestone(int archived) {
         int threshold = archived >= 54 ? 54 : archived >= 36 ? 36 : 18;
+        return milestone(threshold, archived);
+    }
+
+    public static Component milestone(int threshold, int archived) {
         return Component.empty()
                 .append(title("ymondf.dossier.milestone.title"))
                 .append(nl())

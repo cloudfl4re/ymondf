@@ -2,6 +2,7 @@ package com.mornfire.ymondf.mc.entity;
 
 import com.mornfire.ymondf.core.ModId;
 import com.mornfire.ymondf.mc.registry.ModItems;
+import com.mornfire.ymondf.mc.registry.ModSounds;
 import com.mornfire.ymondf.mc.registry.RegistryIds;
 import com.mornfire.gmld.storystate.StoryProgress;
 import com.mornfire.gmld.storystate.action.StoryBridge;
@@ -57,6 +58,7 @@ public class ShellEntity extends Monster implements GeoEntity {
     private int phantomIndex;
     private int whisperTimer;
     private boolean seized;
+    private boolean stolenOwnerLeft;
     private ItemStack stolen = ItemStack.EMPTY;
     private UUID stolenFrom;
 
@@ -98,6 +100,7 @@ public class ShellEntity extends Monster implements GeoEntity {
         }
         updateBar(level);
         updateStage(level);
+        updateStolenRecovery(level);
         if (this.stage >= 1) {
             updatePhantoms(level);
         }
@@ -135,7 +138,7 @@ public class ShellEntity extends Monster implements GeoEntity {
             this.stage = 1;
             this.level().playSound(null, blockPosition(), SoundEvents.WITHER_SPAWN,
                     SoundSource.HOSTILE, 1.0F, 0.5F);
-            say(level, Component.translatable("ymondf.shell.speak.phase2"));
+            say(level, Component.translatable("ymondf.shell.phase2"));
         }
         if (this.stage <= 1 && ratio <= THIRD_PHASE && !this.seized) {
             this.stage = 2;
@@ -203,22 +206,56 @@ public class ShellEntity extends Monster implements GeoEntity {
         }
         int slot = findDossier(target);
         if (slot < 0) {
-            say(level, Component.translatable("ymondf.shell.speak.empty"));
+            say(level, Component.translatable("ymondf.shell.empty"));
             return;
         }
         this.stolen = target.getInventory().getItem(slot).copy();
         this.stolenFrom = target.getUUID();
+        this.stolenOwnerLeft = false;
         target.getInventory().setItem(slot, ItemStack.EMPTY);
+        target.inventoryMenu.broadcastChanges();
         this.seized = true;
         StoryProgress.of(target).setFlag(FLAG_STOLEN);
-        say(level, Component.translatable("ymondf.shell.speak.seize", target.getGameProfile().getName()));
+        say(level, Component.translatable("ymondf.shell.seize"));
         level.playSound(null, this.blockPosition(), SoundEvents.BOOK_PAGE_TURN,
                 SoundSource.HOSTILE, 1.0F, 0.5F);
     }
 
+    private void updateStolenRecovery(ServerLevel level) {
+        if (this.stolen.isEmpty() || this.stolenFrom == null) {
+            return;
+        }
+        ServerPlayer owner = level.getServer().getPlayerList().getPlayer(this.stolenFrom);
+        if (owner == null) {
+            this.stolenOwnerLeft = true;
+            return;
+        }
+        if (owner.level() != level || owner.distanceToSqr(this) > 24.0D * 24.0D) {
+            this.stolenOwnerLeft = true;
+            return;
+        }
+        if (this.stolenOwnerLeft && owner.isAlive() && owner.distanceToSqr(this) <= 4.5D * 4.5D) {
+            returnStolenTo(owner);
+        }
+    }
+
+    private void returnStolenTo(ServerPlayer receiver) {
+        if (this.stolen.isEmpty() || receiver == null) {
+            return;
+        }
+        if (!receiver.getInventory().add(this.stolen)) {
+            receiver.drop(this.stolen, false);
+        }
+        receiver.inventoryMenu.broadcastChanges();
+        StoryProgress.of(receiver).setFlag(FLAG_STOLEN, false);
+        receiver.playNotifySound(ModSounds.event("receipt.return"), SoundSource.PLAYERS, 1.0F, 1.0F);
+        this.stolen = ItemStack.EMPTY;
+        this.stolenOwnerLeft = false;
+    }
+
     private static int findDossier(ServerPlayer player) {
-        for (int slot = 0; slot < player.getInventory().items.size(); slot++) {
-            ItemStack stack = player.getInventory().items.get(slot);
+        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+            ItemStack stack = player.getInventory().getItem(slot);
             if (stack.is(ModItems.DOSSIER.get())) {
                 return slot;
             }
@@ -242,13 +279,7 @@ public class ShellEntity extends Monster implements GeoEntity {
                 ServerPlayer owner = this.stolenFrom == null ? null
                         : level.getServer().getPlayerList().getPlayer(this.stolenFrom);
                 ServerPlayer receiver = owner == null ? killer : owner;
-                if (receiver != null) {
-                    if (!receiver.getInventory().add(this.stolen)) {
-                        receiver.drop(this.stolen, false);
-                    }
-                    StoryProgress.of(receiver).setFlag(FLAG_STOLEN, false);
-                }
-                this.stolen = ItemStack.EMPTY;
+                returnStolenTo(receiver);
             }
             if (killer != null) {
                 StoryProgress.of(killer).setFlag(FLAG_DEFEATED);
@@ -269,6 +300,12 @@ public class ShellEntity extends Monster implements GeoEntity {
     }
 
     @Override
+    public void onRemovedFromLevel() {
+        this.bar.removeAllPlayers();
+        super.onRemovedFromLevel();
+    }
+
+    @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
         if (hurt && source.getEntity() instanceof LivingEntity living) {
@@ -283,6 +320,7 @@ public class ShellEntity extends Monster implements GeoEntity {
         tag.putInt("Stage", this.stage);
         tag.putInt("Phantom", this.phantomIndex);
         tag.putBoolean("Seized", this.seized);
+        tag.putBoolean("StolenOwnerLeft", this.stolenOwnerLeft);
         if (this.stolenFrom != null) {
             tag.putUUID("StolenFrom", this.stolenFrom);
         }
@@ -296,6 +334,7 @@ public class ShellEntity extends Monster implements GeoEntity {
         this.stage = tag.getInt("Stage");
         this.phantomIndex = tag.getInt("Phantom");
         this.seized = tag.getBoolean("Seized");
+        this.stolenOwnerLeft = tag.getBoolean("StolenOwnerLeft");
         if (tag.hasUUID("StolenFrom")) {
             this.stolenFrom = tag.getUUID("StolenFrom");
         }
