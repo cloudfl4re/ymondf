@@ -1,16 +1,16 @@
 # 验收清单
 
-用于实机验收 0.4.0-dev。每条记录：结果（通过/失败/未实现）、截图、`logs/latest.log` 片段。
+用于实机验收 0.4.1。每条记录：结果（通过/失败/未实现）、截图、`logs/latest.log` 片段。
 **未实现**的条目不算失败，但必须在 issue 里确认它属于本版本范围还是后续版本。
 
-环境：NeoForge 21.1.267、JDK 21、`gmld-1.0.0.jar` + `geckolib-neoforge-1.21.1-4.9.3.jar` + `ymondf-0.4.0-dev.jar`。
+环境：NeoForge 21.1.267、JDK 21、`gmld-1.0.0.jar` + `geckolib-neoforge-1.21.1-4.9.3.jar` + `ymondf-0.4.1.jar`。
 每次验收前备份世界；必要时先执行 `/ymondf prelude reset`。
 
 ## A. 启动与基础
 
 | # | 用例 | 步骤 | 通过标准 | 状态 |
 | --- | --- | --- | --- | --- |
-| 1 | 客户端启动 | 三个 jar 放入 `mods/`，启动客户端 | 无崩溃、`latest.log` 无 ERROR、模组列表显示 Ymondf 0.4.0-dev | 待测 |
+| 1 | 客户端启动 | 三个 jar 放入 `mods/`，启动客户端 | 无崩溃、`latest.log` 无 ERROR、模组列表显示 Ymondf 0.4.1 | 待测 |
 | 2 | 专用服务端启动 | 同环境启动服务端 | 无崩溃，数据包加载无命名空间冲突 | 待测 |
 | 3 | 新世界生成 | 新建世界进入 | 世界正常加载，无区块生成报错 | 待测 |
 | 4 | 命令 | `/ymondf prelude reset` | 提示成功，序章状态清零 | 待测 |

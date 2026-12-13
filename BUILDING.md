@@ -3,7 +3,7 @@
 本仓库同时包含两个工程：
 
 - `gmld/` —— 前置库（NeoForge 模组，modId `gmld`）
-- `ymondf-next/` —— 主模组（0.4.0-dev）
+- `ymondf-next/` —— 主模组（0.4.1）
 
 构建有两条路：**离线构建链**（推荐，本仓库自带依赖）和 **Gradle**（有网络/有缓存时）。
 
@@ -58,7 +58,7 @@ pwsh -NoProfile -File .\tools\build.ps1 -Project ymondf-next
 | 工程 | 源码 | class | 产物 |
 | --- | --- | --- | --- |
 | gmld | 94 | 140 | `gmld/build/libs/gmld-1.0.0.jar`（约 1.32 MiB） |
-| ymondf-next | 231 | 357 | `ymondf-next/build/libs/ymondf-0.4.0-dev.jar`（约 118.27 MiB） |
+| ymondf-next | 231 | 357 | `ymondf-next/build/libs/ymondf-0.4.1.jar`（约 118.27 MiB） |
 
 ### 注意事项
 
@@ -92,7 +92,7 @@ gradle build
 1. 准备 Minecraft 1.21.1 / NeoForge 21.1.267 客户端（或专用服务端）。
 2. 把三个 jar 放进 `mods/`：
    - `gmld/build/libs/gmld-1.0.0.jar`，包含断线清理。请避免使用 `ymondf-next/libs/` 中同名旧编译依赖，也不要重复放入两个版本。
-   - `ymondf-0.4.0-dev.jar`
+   - `ymondf-0.4.1.jar`
    - `geckolib-neoforge-1.21.1-4.9.3.jar`
 3. **先备份世界**，再进入。
 4. 建议另建独立世界体验序章。本版未注册 `/ymondf prelude reset`。

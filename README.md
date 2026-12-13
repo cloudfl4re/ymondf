@@ -4,7 +4,7 @@
 > 玩家不是英雄，而是一个**接收端**：一份不该存在的档案找到了你，里面写着还没发生的事。
 > 这是「九加一」结构的第一站——**Yesod**（基础 / 连接 / 梦）。
 
-- 当前分支内容对应 **0.4.0-dev**（对 0.3.x 的内部重写，玩法与内容沿用）
+- 当前分支内容对应 **0.4.1**（对 0.3.x 的内部重写，玩法与内容沿用）
 - 平台：Minecraft 1.21.1 / NeoForge 21.1.267 / Java 21
 - 前置：**GMLD 1.0.0**（本仓库 `gmld/`，原 SQDCLib 更名后的库）+ **GeckoLib 4.9.3**
 - 设计框架：`docs/design/` 下 01–10 共十篇，是整个项目的唯一玩法口径
@@ -24,7 +24,7 @@
 │  └─ ACCEPTANCE.md           ← 验收清单（逐条可勾，B 线照着跑）
 ├─ web/receipt/               ← 离线移交回执，见 web/README.md
 ├─ gmld/                      ← 前置库源码（MIT；modId=gmld，版本 1.0.0）
-├─ ymondf-next/               ← 主模组 0.4.0-dev（分层重写后的本体）
+├─ ymondf-next/               ← 主模组 0.4.1（分层重写后的本体）
 │  ├─ src/main/java/          ← 代码：core / content / sim / mc / client 五层
 │  ├─ src/main/resources/     ← 贴图、模型、音效、语音、6 语言、数据包
 │  └─ libs/                   ← 本地依赖 jar（gmld、GeckoLib），不入成品包
@@ -50,7 +50,7 @@
 ### 已经有的
 
 - **内容资源**包含 316 篇档案残页、10 段幕间对话（80 句）、6 种语言，以及风战、月战和序章演出。幕间末句的实际显示问题见交接记录第 35 项。
-- **0.4.0-dev 代码重写完成**：`sim` 层数据化，剧情链/条件/动作/任务/档案/碎片全部改为数据驱动；
+- **0.4.1 代码重写完成**：`sim` 层数据化，剧情链/条件/动作/任务/档案/碎片全部改为数据驱动；
   两个工程均可离线打包，主模组 231 个源文件、357 个 class。使用 NeoForge 21.1.267 开发客户端与专服完成了部分实机验收。
 - **B 线内容**已提供七套模型与动画、五枚部件、档案图层、十个结构模板、十二段新音频和六语言修订。[回执页](web/README.md) 与 A5 凭据顺序一致，暂以离线文件交付。
 - **GMLD 改名完成**：`sqdclib:*` → `gmld:*`，旧档迁移逻辑待实机确认。
@@ -79,7 +79,7 @@
 
 | # | 任务 | 状态 | 验收标准 |
 | --- | --- | --- | --- |
-| A1 | 构建与工程化：离线构建链、AT 补丁、stubs、打包 | ✅ 完成 | 干净环境一条命令出 `ymondf-0.4.0-dev.jar` |
+| A1 | 构建与工程化：离线构建链、AT 补丁、stubs、打包 | ✅ 完成 | 干净环境一条命令出 `ymondf-0.4.1.jar` |
 | A2 | 数据层：StoryProgress / WorldState / 条件 DSL / 动作表 | ✅ 完成 | 条件与动作全部由 JSON 驱动，无硬编码分支 |
 | A3 | 序章闭环：睡觉入口 + 8 格右键核对 + 档案 10 页 | 🟡 进行中 | 新世界 40 分钟内可完整跑通序章 |
 | A4 | 碎片系统：7 系列 96 篇、掉率、归档 N/72 解锁 | 🟡 部分 | 普通怪 3% / 挖掘 0.05% / 睡眠 5% 按设计；12 动作 100% 已实现；归档里程碑页（18/36/54）已实现，待实机验证 |
@@ -134,7 +134,7 @@ pwsh -NoProfile -File .\tools\build.ps1 -Project all -Package -Clean
 产物：
 
 - `gmld/build/libs/gmld-1.0.0.jar`
-- `ymondf-next/build/libs/ymondf-0.4.0-dev.jar`
+- `ymondf-next/build/libs/ymondf-0.4.1.jar`
 
 详见 [BUILDING.md](BUILDING.md)。
 
@@ -152,7 +152,7 @@ cd ..\ymondf-next; gradle build      # 或使用 IDE 导入
 把以下三个 jar 放进 `mods/`：
 
 - `gmld/build/libs/gmld-1.0.0.jar`（使用本次构建的版本）
-- `ymondf-0.4.0-dev.jar`
+- `ymondf-0.4.1.jar`
 - `geckolib-neoforge-1.21.1-4.9.3.jar`
 
 **先备份世界**。建议使用独立的新世界体验序章。本版没有注册 `/ymondf prelude reset`。具有权限的玩家可以使用 `/ymondf key status` 查看持有的凭据段。
