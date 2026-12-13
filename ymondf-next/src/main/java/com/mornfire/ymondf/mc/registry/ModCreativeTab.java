@@ -40,6 +40,7 @@ public final class ModCreativeTab {
                 ModItems.MOON_PHASE_DISC,
                 ModItems.MOON_SHARD,
                 ModItems.WIND_VANE,
+                ModItems.RECEIPT_PAGE,
                 ModItems.WINDLESS_BEAD,
                 ModItems.ABYSSAL_GREATSWORD,
                 ModItems.MOONPLATE_HELMET,

@@ -9,6 +9,7 @@ import com.mornfire.ymondf.mc.item.MoonArmorItem;
 import com.mornfire.ymondf.mc.item.MoonPhaseDiscItem;
 import com.mornfire.ymondf.mc.item.MoonShardItem;
 import com.mornfire.ymondf.mc.item.PageItem;
+import com.mornfire.ymondf.mc.item.ReceiptPageItem;
 import com.mornfire.ymondf.mc.item.StillwindBeadItem;
 import com.mornfire.ymondf.mc.item.WindVaneItem;
 import java.util.function.Function;
@@ -40,6 +41,8 @@ public final class ModItems {
             MoonShardItem::new, new Item.Properties().stacksTo(16));
     public static final DeferredItem<Item> WIND_VANE = register(RegistryIds.ITEM_WIND_VANE,
             WindVaneItem::new, new Item.Properties());
+    public static final DeferredItem<Item> RECEIPT_PAGE = register(RegistryIds.ITEM_RECEIPT_PAGE,
+            ReceiptPageItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> WINDLESS_BEAD = register(RegistryIds.ITEM_WINDLESS_BEAD,
             StillwindBeadItem::new, new Item.Properties());
     public static final DeferredItem<Item> ABYSSAL_GREATSWORD = register(RegistryIds.ITEM_ABYSSAL_GREATSWORD,

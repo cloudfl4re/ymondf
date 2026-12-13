@@ -28,6 +28,8 @@ public final class RegistryIds {
     public static final String ITEM_SKYRAIN_PLANKS = "skyrain_planks";
     public static final String ITEM_SKYRAIN_WOOD = "skyrain_wood";
     public static final String ITEM_WIND_VANE = "wind_vane";
+    public static final String ITEM_RECEIPT_PAGE = "receipt_page";
+
     public static final String ITEM_WINDLESS_BEAD = "windless_bead";
 
     public static final List<String> ITEMS = List.of(
@@ -43,6 +45,7 @@ public final class RegistryIds {
             ITEM_KEY_PART_NAMER,
             ITEM_KEY_PART_WINDLESS,
             ITEM_MOON_PHASE_DISC,
+            ITEM_RECEIPT_PAGE,
             ITEM_MOON_SHARD,
             ITEM_MOONPLATE_BOOTS,
             ITEM_MOONPLATE_CHESTPLATE,

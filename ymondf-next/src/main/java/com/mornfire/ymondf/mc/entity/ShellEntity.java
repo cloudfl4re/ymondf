@@ -255,6 +255,9 @@ public class ShellEntity extends Monster implements GeoEntity {
                 StoryBridge.playCutscene(killer, RECEIPT_CUTSCENE);
             }
         }
+        if (this.level() instanceof ServerLevel level) {
+            this.spawnAtLocation(new ItemStack(ModItems.RECEIPT_PAGE.get()));
+        }
         this.bar.removeAllPlayers();
         super.die(source);
     }
