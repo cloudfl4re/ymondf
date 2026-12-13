@@ -170,6 +170,8 @@ cd ..\ymondf-next; gradle build      # 或使用 IDE 导入
 
 ### 4. 验收
 
+A 线已完成服务端与静态校验；客户端 54 条用例按 [A9 客户端验收执行包](docs/A9-CLIENT.md) 执行，记录格式见 [验收清单](docs/ACCEPTANCE.md)。
+
 按 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) 逐条打勾；任何一项失败，记录：场景、坐标、复现步骤、
 `logs/latest.log` 片段，提 issue。
 

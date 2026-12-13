@@ -74,4 +74,4 @@ python tools/validate_content.py
 - `setblock` 八个装饰方块（`passage_socket`、`station_inlay_mirrored`、`well_socket` 等）均成功；
 - `/ymondf elite spawn` 与 `/ymondf key status` 需要玩家（控制台返回 "A player is required"），属预期。
 
-未覆盖：客户端渲染、交互面板、声音实际播放、界面与光效——这些仍需真实客户端（用例 1-18、23、25-29、32-53）。
+未覆盖：客户端渲染、交互面板、声音实际播放、界面与光效——按 [A9 客户端验收执行包](A9-CLIENT.md) 的六个场景录制验收，回传「编号·通过/失败·时间戳·证据」。
