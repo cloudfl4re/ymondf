@@ -22,11 +22,11 @@
 |---|---|---|---|
 | A-i1 | **审听带运行时**：`TapeSounds`（声音注册）、`TapeCatalog`（读 `tapes.json`）、`/ymondf tape` 命令、`TapeOpenPayload` + 客户端 `TapeScreen`（列表、单条播放、自动连播 + 字幕、进度） | 进游戏 `/ymondf tape open` 能列出卷与行并逐条出声 | 无 |
 | A-i2 | **录音接入管线**：`tools/tape_job.py`（源 JSON + 演员逐行录音 → ogg → 运行时 `tapes.json` / `sounds.json` / 六语言键 / 声音注册），缺行即报错 | 改一行台词只替换该行音频，其余不动 | 无 |
-| A-i3 | **卷内容量产**：`docs/tape_source/vol_01..12.json` 各 420 行（12 卷 = 5,040 行），卷首引导、卷末钩子；`docs/design/11-*` 卷纲同步 | 12 卷全量合成完成、时长/体积达标 | A-i2 |
+| A-i3 | **卷内容量产**：`docs/tape_source/vol_01..12.json` 各 420 行（12 卷 = 5,040 行），卷首引导、卷末钩子；`docs/design/11-*` 卷纲同步 | 12 卷台词齐全、录音接入完成、无缺行 | A-i2 |
 | A-i4 | **残页**：120 篇（`ymondf:fragment` #317–436）接入 `fragments.json`、掉落池、档案分卷；残页文本内嵌对应磁带行号 | `/ymondf fragment list` 可见、残页页脚显示卷-行 | A-i1 |
 | A-i5 | **承载形式二/三**：残页打开时按键播放该页磁带行（DossierOpenPayload 增 tapeId）；长幕间按卷自动连播（自动播放模式） | 三种形式各走通一次 | A-i1 |
 | A-i6 | **新角色**：三助祭（设定/命名/语言键/实体注册/出场演出），与命名者二形态的关系线 | 角色能在幕间场景中出现并说话 | B-i1 模型，A 可先用占位 |
-| A-i7 | **串接与发布**：`interlude_11` 触发（`quest.mw40` 完成）、卷内配乐、体积策略（音频是否独立分包）、构建、验收、推送 | jar 可编译打包、Release 说明 | 全部 |
+| A-i7 | **串接与发布**：`interlude_11` 触发（`quest.mw40` 完成）、卷内配乐、构建、验收、推送 | jar 可编译打包、Release 说明 | 全部 |
 
 ## B 线（协作 / 招聘，写入 README 表格）
 
@@ -53,4 +53,4 @@
 
 - A 线对外只承诺 `main` 可编译；B 线交付走 PR，A 线合并前跑 `tools/build.ps1 -Project all`。
 - 音频与文本以 `docs/tape_source/` 为唯一源，不接受直接改运行时 JSON。
-- 体积红线：jar ≤ 400 MB；音频超限时优先做「语音包分包」（A-i7 决策）。
+- 本模组对标完整游戏体量，**不设体积红线**：配音、贴图、结构直接随包发布；只有发布平台单包上限时才另附语音包，并在发布页写清楚。

@@ -54,7 +54,12 @@ public final class MirrorCommands {
                                         .executes(EliteCommands::spawn))))
                 .then(Commands.literal("shell")
                         .requires(source -> source.hasPermission(2))
-                        .then(Commands.literal("spawn").executes(ShellCommands::spawn))));
+                        .then(Commands.literal("spawn").executes(ShellCommands::spawn)))
+                .then(Commands.literal("tape")
+                        .then(Commands.literal("open")
+                                .executes(com.mornfire.ymondf.mc.tape.TapeCommands::open))
+                        .then(Commands.literal("list")
+                                .executes(com.mornfire.ymondf.mc.tape.TapeCommands::list))));
     }
 
     private static int status(CommandContext<CommandSourceStack> context) {

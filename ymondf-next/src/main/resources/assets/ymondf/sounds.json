@@ -25018,5 +25018,89 @@
       }
     ],
     "subtitle": "subtitles.ymondf.receipt.return"
+  },
+  "tape/zh_cn/tape_01_001": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_001"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_002": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_002"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_003": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_003"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_004": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_004"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_005": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_005"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_006": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_006"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_007": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_007"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_008": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_008"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_009": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_009"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_010": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_010"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_011": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_011"
+      }
+    ]
+  },
+  "tape/zh_cn/tape_01_012": {
+    "sounds": [
+      {
+        "name": "ymondf:tape/zh_cn/tape_01_012"
+      }
+    ]
   }
 }

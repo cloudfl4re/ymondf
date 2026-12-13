@@ -38,6 +38,7 @@ public final class ClientBootstrap {
         installed = true;
         FragmentViewer.Holder.set(new FragmentViewerImpl());
         DossierViewer.Holder.set(new DossierViewerImpl());
+        com.mornfire.ymondf.mc.net.TapeViewer.Holder.set(new com.mornfire.ymondf.client.tape.TapeViewerImpl());
         HudViewsImpl.install();
 
         SkillFxView.Holder.set(SkillFxRenderer::add);

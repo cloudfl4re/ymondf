@@ -902,6 +902,14 @@ public final class ModSounds {
         }
     }
 
+    public static void registerExtra(String id) {
+        if (id == null || id.isEmpty() || BY_ID.containsKey(id)) {
+            return;
+        }
+        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(ModId.MOD_ID, id);
+        BY_ID.put(id, SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(location)));
+    }
+
     private static void register(String prefix, String name) {
         String id = prefix.isEmpty() ? name : prefix + "/" + name;
         ResourceLocation location = ResourceLocation.fromNamespaceAndPath(ModId.MOD_ID, id);
@@ -915,14 +923,7 @@ public final class ModSounds {
     }
 
     public static Set<String> registeredIds() {
-        Set<String> ids = new LinkedHashSet<>();
-        for (String[] group : ID_GROUPS) {
-            String prefix = group[0];
-            for (int index = 1; index < group.length; index++) {
-                ids.add(prefix.isEmpty() ? group[index] : prefix + "/" + group[index]);
-            }
-        }
-        return ids;
+        return new LinkedHashSet<>(BY_ID.keySet());
     }
 
     public record VerifyResult(int expected, int registered, boolean loaded, List<String> missing,

@@ -7,6 +7,7 @@ import com.mornfire.ymondf.content.fragment.FragmentLibrary;
 import com.mornfire.ymondf.content.quest.QuestCatalog;
 import com.mornfire.ymondf.content.quest.QuestObjectives;
 import com.mornfire.ymondf.content.story.StoryChainCatalog;
+import com.mornfire.ymondf.content.tape.TapeCatalog;
 import com.mornfire.ymondf.content.world.MirrorRegionCatalog;
 import com.mornfire.ymondf.core.ModId;
 import com.mornfire.ymondf.core.ServiceRegistry;
@@ -15,6 +16,7 @@ import com.mornfire.ymondf.mc.archive.DossierArchive;
 import com.mornfire.ymondf.mc.content.ClasspathJsonSource;
 import com.mornfire.ymondf.mc.quest.KillEvents;
 import com.mornfire.ymondf.mc.quest.QuestTickDriver;
+import com.mornfire.ymondf.mc.registry.ModSounds;
 import com.mornfire.ymondf.mc.story.StoryTickDriver;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -35,6 +37,12 @@ public final class YmondfMod {
         QuestCatalog quests = QuestCatalog.load(source, "story_quest", report);
         FragmentLibrary fragments = FragmentCatalog.load(source, "fragment", report);
         MirrorRegionCatalog mirror = MirrorRegionCatalog.load(source, report);
+        TapeCatalog tapes = TapeCatalog.load(source, "tapes", report);
+        for (TapeCatalog.TapeVolume tapeVolume : tapes.volumes()) {
+            for (TapeCatalog.TapeLine line : tapeVolume.lines()) {
+                ModSounds.registerExtra(net.minecraft.resources.ResourceLocation.parse(line.voice()).getPath());
+            }
+        }
         SERVICES.register(DossierArchive.class, new DossierArchive(fragments));
 
         SERVICES.register(TickScheduler.class, new TickScheduler())
@@ -42,6 +50,7 @@ public final class YmondfMod {
                 .register(QuestCatalog.class, quests)
                 .register(FragmentLibrary.class, fragments)
                 .register(MirrorRegionCatalog.class, mirror)
+                .register(TapeCatalog.class, tapes)
                 .freeze();
 
         LOG.info("[ymondf] 内容载入：链 {} 条 / 节点 {} 个，任务 {} 条，残页 {} 篇，{}",

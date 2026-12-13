@@ -30,6 +30,12 @@ public final class ModPayloads {
                 SkillFxPayload::handle);
         registrar.playToClient(WindlessLyricPayload.TYPE, WindlessLyricPayload.STREAM_CODEC,
                 WindlessLyricPayload::handle);
+        registrar.playToClient(TapeListPayload.TYPE, TapeListPayload.STREAM_CODEC,
+                TapeListPayload::handle);
+        registrar.playToClient(TapeVolumePayload.TYPE, TapeVolumePayload.STREAM_CODEC,
+                TapeVolumePayload::handle);
+        registrar.playToServer(TapeRequestPayload.TYPE, TapeRequestPayload.STREAM_CODEC,
+                TapeRequestPayload::handle);
     }
 
     private ModPayloads() {
