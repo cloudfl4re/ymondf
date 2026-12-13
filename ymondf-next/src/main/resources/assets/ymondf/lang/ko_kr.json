@@ -1724,5 +1724,8 @@
   "ymondf.tape.speaker.corridor": "走廊人",
   "ymondf.tape.speaker.laoyan": "老堰",
   "ymondf.tape.speaker.villager_f": "村民·女",
-  "ymondf.tape.speaker.yan": "砚"
+  "ymondf.tape.speaker.yan": "砚",
+  "ymondf.tape.speaker.acolyte_qi": "계(啓)",
+  "ymondf.tape.speaker.acolyte_lu": "록(錄)",
+  "ymondf.tape.speaker.acolyte_feng": "봉(封)"
 }
